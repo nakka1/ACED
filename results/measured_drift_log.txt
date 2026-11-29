@@ -1,0 +1,26 @@
+[measured] 21 windows of 400 epochs
+[measured] 1176 runs to do
+[measured] 50/1176 105s
+[measured] 100/1176 210s
+[measured] 150/1176 317s
+[measured] 200/1176 415s
+[measured] 250/1176 519s
+[measured] 300/1176 619s
+[measured] 350/1176 722s
+[measured] 400/1176 826s
+[measured] 450/1176 931s
+[measured] 500/1176 1027s
+[measured] 550/1176 1155s
+[measured] 600/1176 1248s
+[measured] 650/1176 1254s
+[measured] 700/1176 1261s
+[measured] 750/1176 1268s
+[measured] 800/1176 1275s
+[measured] 850/1176 1282s
+[measured] 900/1176 1289s
+[measured] 950/1176 1296s
+[measured] 1000/1176 1302s
+[measured] 1050/1176 1309s
+[measured] 1100/1176 1318s
+[measured] 1150/1176 1338s
+[measured] 1176/1176 1349s

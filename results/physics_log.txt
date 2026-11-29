@@ -1,0 +1,57 @@
+{
+ "coherent": {
+  "dF": 2.220446049250313e-15,
+  "dp": 3.885780586188048e-15,
+  "n": 300
+ },
+ "damping": {
+  "0.01": {
+   "dF": 0.004060327869034874,
+   "dp": 0.0043914529139045255
+  },
+  "0.03": {
+   "dF": 0.004152402429713153,
+   "dp": 0.00636869067207857
+  },
+  "0.1": {
+   "dF": 0.020563217731361938,
+   "dp": 0.02089606117941256
+  }
+ }
+}
+jumps 0 Oracle (Pauli model) 0.0525 0.1
+jumps 0 ACED 0.05 0.15
+jumps 0 Tomography 10% 0.0376 0.28
+jumps 0 DEJMPS R=3 0.0 1.0
+jumps 0 Oracle + margin 0.005 0.0587 0.0
+jumps 0 ACED + margin 0.005 0.0517 0.13
+jumps 1 Oracle (Pauli model) 0.0599 0.0
+jumps 1 ACED 0.0571 0.065
+jumps 1 Tomography 10% 0.0474 0.11
+jumps 1 DEJMPS R=3 0.0 1.0
+jumps 1 Oracle + margin 0.005 0.0587 0.0
+jumps 1 ACED + margin 0.005 0.0565 0.04
+jumps 2 Oracle (Pauli model) 0.0518 0.115
+jumps 2 ACED 0.0583 0.035
+jumps 2 Tomography 10% 0.0519 0.01
+jumps 2 DEJMPS R=3 0.0 1.0
+jumps 2 Oracle + margin 0.005 0.0587 0.0
+jumps 2 ACED + margin 0.005 0.0579 0.005
+fast_drift 0 Oracle (Pauli model) 0.1 0.05
+fast_drift 0 ACED 0.0603 0.1
+fast_drift 0 Tomography 10% 0.0483 0.14
+fast_drift 0 DEJMPS R=3 0.0 1.0
+fast_drift 0 Oracle + margin 0.005 0.0723 0.02
+fast_drift 0 ACED + margin 0.005 0.0612 0.04
+fast_drift 1 Oracle (Pauli model) 0.0933 0.075
+fast_drift 1 ACED 0.0609 0.06
+fast_drift 1 Tomography 10% 0.0477 0.185
+fast_drift 1 DEJMPS R=3 0.0 1.0
+fast_drift 1 Oracle + margin 0.005 0.0715 0.035
+fast_drift 1 ACED + margin 0.005 0.061 0.045
+fast_drift 2 Oracle (Pauli model) 0.042 0.3
+fast_drift 2 ACED 0.0407 0.315
+fast_drift 2 Tomography 10% 0.0332 0.365
+fast_drift 2 DEJMPS R=3 0.0 1.0
+fast_drift 2 Oracle + margin 0.005 0.0465 0.2
+fast_drift 2 ACED + margin 0.005 0.0388 0.33

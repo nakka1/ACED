@@ -1,0 +1,14 @@
+[seq-paper] 12/162 253s
+[seq-paper] 24/162 528s
+[seq-paper] 36/162 784s
+[seq-paper] 48/162 1030s
+[seq-paper] 60/162 1220s
+[seq-paper] 72/162 1309s
+[seq-paper] 84/162 1398s
+[seq-paper] 96/162 1488s
+[seq-paper] 108/162 1572s
+[seq-paper] 120/162 1611s
+[seq-paper] 132/162 1651s
+[seq-paper] 144/162 1691s
+[seq-paper] 156/162 1730s
+[seq-paper] 162/162 1750s

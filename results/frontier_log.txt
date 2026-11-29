@@ -1,0 +1,12 @@
+[frontier] 60/720 171s
+[frontier] 120/720 337s
+[frontier] 180/720 501s
+[frontier] 240/720 667s
+[frontier] 300/720 836s
+[frontier] 360/720 1003s
+[frontier] 420/720 1169s
+[frontier] 480/720 1333s
+[frontier] 540/720 1496s
+[frontier] 600/720 1662s
+[frontier] 660/720 1828s
+[frontier] 720/720 1884s

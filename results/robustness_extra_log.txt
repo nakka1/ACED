@@ -1,0 +1,7 @@
+[robust] 40/240 270s
+[robust] 80/240 543s
+[robust] 120/240 804s
+[robust] 160/240 973s
+[robust] 200/240 1006s
+[robust] 240/240 1040s
+[robust] 24/24 168s

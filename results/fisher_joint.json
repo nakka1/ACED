@@ -1,0 +1,176 @@
+{
+ "Z-dominated": {
+  "one frame, R=1": {
+   "identifiable": false,
+   "rank": 1,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "three frames cycled, R=1": {
+   "identifiable": false,
+   "rank": 3,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "one sequence, R=2": {
+   "identifiable": false,
+   "rank": 2,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "one sequence, R=3": {
+   "identifiable": false,
+   "rank": 3,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "three sequences cycled, R=3": {
+   "identifiable": true,
+   "rank": 5,
+   "min_eig_per_epoch": 0.00686723840868059,
+   "cond": 1547.0004217192493,
+   "sd_logfactor_p2_per_epoch": 7.1895286920237895,
+   "sd_logfactor_pm_per_epoch": 9.708949589777998,
+   "epochs_10pct_p2": 5168.93228134333,
+   "epochs_10pct_pm": 9426.370213685033
+  },
+  "tomography 10% + one sequence, R=3": {
+   "identifiable": true,
+   "rank": 5,
+   "min_eig_per_epoch": 0.02711516412559689,
+   "cond": 447.52177166886406,
+   "sd_logfactor_p2_per_epoch": 4.2227979726716915,
+   "sd_logfactor_pm_per_epoch": 4.731798755557423,
+   "epochs_10pct_p2": 1783.2022718000144,
+   "epochs_10pct_pm": 2238.9919463094775
+  }
+ },
+ "isotropic": {
+  "one frame, R=1": {
+   "identifiable": false,
+   "rank": 1,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "three frames cycled, R=1": {
+   "identifiable": false,
+   "rank": 3,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "one sequence, R=2": {
+   "identifiable": false,
+   "rank": 2,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "one sequence, R=3": {
+   "identifiable": false,
+   "rank": 3,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "three sequences cycled, R=3": {
+   "identifiable": true,
+   "rank": 5,
+   "min_eig_per_epoch": 0.004290766014637786,
+   "cond": 1454.2011426496265,
+   "sd_logfactor_p2_per_epoch": 8.629867514621008,
+   "sd_logfactor_pm_per_epoch": 12.637561836813353,
+   "epochs_10pct_p2": 7447.461331991096,
+   "epochs_10pct_pm": 15970.796917928124
+  },
+  "tomography 10% + one sequence, R=3": {
+   "identifiable": true,
+   "rank": 5,
+   "min_eig_per_epoch": 0.026670044911512134,
+   "cond": 241.05657223866478,
+   "sd_logfactor_p2_per_epoch": 3.5257912148303894,
+   "sd_logfactor_pm_per_epoch": 5.441961007965039,
+   "epochs_10pct_p2": 1243.1203690575153,
+   "epochs_10pct_pm": 2961.4939612211865
+  }
+ },
+ "XY-mixed": {
+  "one frame, R=1": {
+   "identifiable": false,
+   "rank": 1,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "three frames cycled, R=1": {
+   "identifiable": false,
+   "rank": 3,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "one sequence, R=2": {
+   "identifiable": false,
+   "rank": 2,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "one sequence, R=3": {
+   "identifiable": false,
+   "rank": 3,
+   "min_eig_per_epoch": 0.0,
+   "sd_logfactor_p2_per_epoch": null,
+   "sd_logfactor_pm_per_epoch": null,
+   "epochs_10pct_p2": null,
+   "epochs_10pct_pm": null
+  },
+  "three sequences cycled, R=3": {
+   "identifiable": true,
+   "rank": 5,
+   "min_eig_per_epoch": 0.005078418191711037,
+   "cond": 1490.4958821998746,
+   "sd_logfactor_p2_per_epoch": 8.017143681199583,
+   "sd_logfactor_pm_per_epoch": 11.563242436645538,
+   "epochs_10pct_p2": 6427.459280499838,
+   "epochs_10pct_pm": 13370.857564864024
+  },
+  "tomography 10% + one sequence, R=3": {
+   "identifiable": true,
+   "rank": 5,
+   "min_eig_per_epoch": 0.02137826333265271,
+   "cond": 370.9360099819032,
+   "sd_logfactor_p2_per_epoch": 3.7562883160147744,
+   "sd_logfactor_pm_per_epoch": 6.004145502135351,
+   "epochs_10pct_p2": 1410.9701913029107,
+   "epochs_10pct_pm": 3604.976321081217
+  }
+ }
+}

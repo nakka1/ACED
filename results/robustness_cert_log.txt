@@ -1,0 +1,6 @@
+[robust] 40/216 566s
+[robust] 80/216 1105s
+[robust] 120/216 1637s
+[robust] 160/216 2166s
+[robust] 200/216 2698s
+[robust] 216/216 2909s

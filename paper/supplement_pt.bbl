@@ -1,0 +1,423 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{23}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Tichavsk{\'y}}\ \emph {et~al.}(1998)\citenamefont
+  {Tichavsk{\'y}}, \citenamefont {Muravchik},\ and\ \citenamefont
+  {Nehorai}}]{tichavsky1998posterior}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Tichavsk{\'y}}}, \bibinfo {author} {\bibfnamefont {C.~H.}\ \bibnamefont
+  {Muravchik}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Nehorai}},\ }\bibfield  {title} {\bibinfo {title} {Posterior
+  {Cram{\'e}r-Rao} bounds for discrete-time nonlinear filtering},\ }\href
+  {https://doi.org/10.1109/78.668800} {\bibfield  {journal} {\bibinfo
+  {journal} {IEEE Trans. Signal Process.}\ }\textbf {\bibinfo {volume} {46}},\
+  \bibinfo {pages} {1386} (\bibinfo {year} {1998})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Liu}\ and\ \citenamefont
+  {West}(2001)}]{liu2001combined}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Liu}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {West}},\
+  }\bibfield  {title} {\bibinfo {title} {Combined parameter and state
+  estimation in simulation-based filtering},\ }in\ \href
+  {https://doi.org/10.1007/978-1-4757-3437-9_10} {\emph {\bibinfo {booktitle}
+  {Sequential {Monte Carlo} Methods in Practice}}},\ \bibinfo {editor} {edited
+  by\ \bibinfo {editor} {\bibfnamefont {A.}~\bibnamefont {Doucet}}, \bibinfo
+  {editor} {\bibfnamefont {N.}~\bibnamefont {de~Freitas}},\ and\ \bibinfo
+  {editor} {\bibfnamefont {N.}~\bibnamefont {Gordon}}}\ (\bibinfo  {publisher}
+  {Springer},\ \bibinfo {address} {New York, NY},\ \bibinfo {year} {2001})\
+  pp.\ \bibinfo {pages} {197--223}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Doucet}\ \emph {et~al.}(2001)\citenamefont {Doucet},
+  \citenamefont {de~Freitas},\ and\ \citenamefont
+  {Gordon}}]{doucet2001sequential}%
+  \BibitemOpen
+  \bibinfo {editor} {\bibfnamefont {A.}~\bibnamefont {Doucet}}, \bibinfo
+  {editor} {\bibfnamefont {N.}~\bibnamefont {de~Freitas}},\ and\ \bibinfo
+  {editor} {\bibfnamefont {N.}~\bibnamefont {Gordon}},\ eds.,\ \href
+  {https://doi.org/10.1007/978-1-4757-3437-9} {\emph {\bibinfo {title}
+  {Sequential {Monte Carlo} Methods in Practice}}}\ (\bibinfo  {publisher}
+  {Springer},\ \bibinfo {address} {New York, NY},\ \bibinfo {year}
+  {2001})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Granade}\ \emph {et~al.}(2012)\citenamefont
+  {Granade}, \citenamefont {Ferrie}, \citenamefont {Wiebe},\ and\ \citenamefont
+  {Cory}}]{granade2012robust}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~E.}\ \bibnamefont
+  {Granade}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Ferrie}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Wiebe}},\ and\ \bibinfo
+  {author} {\bibfnamefont {D.~G.}\ \bibnamefont {Cory}},\ }\bibfield  {title}
+  {\bibinfo {title} {Robust online {Hamiltonian} learning},\ }\href
+  {https://doi.org/10.1088/1367-2630/14/10/103013} {\bibfield  {journal}
+  {\bibinfo  {journal} {New J. Phys.}\ }\textbf {\bibinfo {volume} {14}},\
+  \bibinfo {pages} {103013} (\bibinfo {year} {2012})},\ \Eprint
+  {https://arxiv.org/abs/1207.1655} {arXiv:1207.1655} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nemirovski}\ and\ \citenamefont
+  {Shapiro}(2006)}]{nemirovski2006convex}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Nemirovski}}\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Shapiro}},\ }\bibfield  {title} {\bibinfo {title} {Convex approximations of
+  chance constrained programs},\ }\href {https://doi.org/10.1137/050622328}
+  {\bibfield  {journal} {\bibinfo  {journal} {SIAM J. Optim.}\ }\textbf
+  {\bibinfo {volume} {17}},\ \bibinfo {pages} {969} (\bibinfo {year}
+  {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Luedtke}\ and\ \citenamefont
+  {Ahmed}(2008)}]{luedtke2008sample}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Luedtke}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Ahmed}},\ }\bibfield  {title} {\bibinfo {title} {A sample approximation
+  approach for optimization with probabilistic constraints},\ }\href
+  {https://doi.org/10.1137/070702928} {\bibfield  {journal} {\bibinfo
+  {journal} {SIAM J. Optim.}\ }\textbf {\bibinfo {volume} {19}},\ \bibinfo
+  {pages} {674} (\bibinfo {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pagnoncelli}\ \emph {et~al.}(2009)\citenamefont
+  {Pagnoncelli}, \citenamefont {Ahmed},\ and\ \citenamefont
+  {Shapiro}}]{pagnoncelli2009sample}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~K.}\ \bibnamefont
+  {Pagnoncelli}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Ahmed}},\
+  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Shapiro}},\
+  }\bibfield  {title} {\bibinfo {title} {Sample average approximation method
+  for chance constrained programming: Theory and applications},\ }\href
+  {https://doi.org/10.1007/s10957-009-9523-6} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Optim. Theory Appl.}\ }\textbf {\bibinfo {volume} {142}},\
+  \bibinfo {pages} {399} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kulkarni}\ \emph {et~al.}(2026)\citenamefont
+  {Kulkarni}, \citenamefont {S{\"u}nkel},\ and\ \citenamefont
+  {K{\"o}lle}}]{apc2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Kulkarni}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {S{\"u}nkel}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {K{\"o}lle}},\ }\href@noop {} {\bibinfo {title} {An adaptive purification
+  controller for quantum networks: Dynamic protocol selection and multipartite
+  distillation}} (\bibinfo {year} {2026}),\ \Eprint
+  {https://arxiv.org/abs/2601.18351} {arXiv:2601.18351 [quant-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Casapao}\ \emph {et~al.}(2025)\citenamefont
+  {Casapao}, \citenamefont {Maity}, \citenamefont {Benchasattabuse},
+  \citenamefont {Hajdu{\v{s}}ek}, \citenamefont {Van~Meter},\ and\
+  \citenamefont {Elkouss}}]{distimator2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.~A.}\
+  \bibnamefont {Casapao}}, \bibinfo {author} {\bibfnamefont {A.~G.}\
+  \bibnamefont {Maity}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Benchasattabuse}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Hajdu{\v{s}}ek}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Van~Meter}},\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Elkouss}},\ }\bibfield  {title} {\bibinfo {title} {{Disti-Mator}, an
+  entanglement distillation-based state estimator},\ }\href
+  {https://doi.org/10.1038/s42005-025-02352-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Commun. Phys.}\ }\textbf {\bibinfo {volume} {8}},\ \bibinfo
+  {pages} {461} (\bibinfo {year} {2025})},\ \Eprint
+  {https://arxiv.org/abs/2406.13937} {arXiv:2406.13937} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Casapao}\ \emph {et~al.}(2026)\citenamefont
+  {Casapao}, \citenamefont {Maity}, \citenamefont {Benchasattabuse},
+  \citenamefont {Hajdu{\v{s}}ek}, \citenamefont {Soeda}, \citenamefont
+  {Van~Meter},\ and\ \citenamefont {Elkouss}}]{distimation2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.~A.}\
+  \bibnamefont {Casapao}}, \bibinfo {author} {\bibfnamefont {A.~G.}\
+  \bibnamefont {Maity}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Benchasattabuse}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Hajdu{\v{s}}ek}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Soeda}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Van~Meter}},\
+  and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Elkouss}},\
+  }\href@noop {} {\bibinfo {title} {Promise and challenges of distimation}}
+  (\bibinfo {year} {2026}),\ \Eprint {https://arxiv.org/abs/2608.08745}
+  {arXiv:2608.08745 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Russo}\ \emph {et~al.}(2018)\citenamefont {Russo},
+  \citenamefont {Van~Roy}, \citenamefont {Kazerouni}, \citenamefont {Osband},\
+  and\ \citenamefont {Wen}}]{russo2018tutorial}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont
+  {Russo}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Van~Roy}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kazerouni}}, \bibinfo
+  {author} {\bibfnamefont {I.}~\bibnamefont {Osband}},\ and\ \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Wen}},\ }\bibfield  {title} {\bibinfo
+  {title} {A tutorial on {T}hompson sampling},\ }\href
+  {https://doi.org/10.1561/2200000070} {\bibfield  {journal} {\bibinfo
+  {journal} {Found. Trends Mach. Learn.}\ }\textbf {\bibinfo {volume} {11}},\
+  \bibinfo {pages} {1} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wu}\ \emph {et~al.}(2021)\citenamefont {Wu},
+  \citenamefont {Kolar}, \citenamefont {Chung}, \citenamefont {Jin},
+  \citenamefont {Zhong}, \citenamefont {Kettimuthu},\ and\ \citenamefont
+  {Suchara}}]{wu2021sequence}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Wu}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kolar}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Chung}}, \bibinfo {author}
+  {\bibfnamefont {D.}~\bibnamefont {Jin}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Zhong}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Kettimuthu}},\ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Suchara}},\ }\bibfield  {title} {\bibinfo {title}
+  {{SeQUeNCe}: a customizable discrete-event simulator of quantum networks},\
+  }\href {https://doi.org/10.1088/2058-9565/ac22f6} {\bibfield  {journal}
+  {\bibinfo  {journal} {Quantum Sci. Technol.}\ }\textbf {\bibinfo {volume}
+  {6}},\ \bibinfo {pages} {045027} (\bibinfo {year} {2021})},\ \Eprint
+  {https://arxiv.org/abs/2009.12000} {arXiv:2009.12000} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wallman}\ and\ \citenamefont
+  {Emerson}(2016)}]{wallman2016noise}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~J.}\ \bibnamefont
+  {Wallman}}\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Emerson}},\ }\bibfield  {title} {\bibinfo {title} {Noise tailoring for
+  scalable quantum computation via randomized compiling},\ }\href
+  {https://doi.org/10.1103/PhysRevA.94.052325} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {94}},\ \bibinfo
+  {pages} {052325} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1512.01098} {arXiv:1512.01098} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yokomori}\ \emph {et~al.}(2025)\citenamefont
+  {Yokomori}, \citenamefont {Koyama}, \citenamefont {Benchasattabuse},
+  \citenamefont {Hajdu{\v{s}}ek}, \citenamefont {Nagayama},\ and\ \citenamefont
+  {Van~Meter}}]{yokomori2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yokomori}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Koyama}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Benchasattabuse}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Hajdu{\v{s}}ek}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Nagayama}},\ and\
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Van~Meter}},\ }\bibfield
+  {title} {\bibinfo {title} {Evaluation of distimation's real-world performance
+  on a superconducting quantum computer},\ }in\ \href
+  {https://doi.org/10.1109/QCE65121.2025.00116} {\emph {\bibinfo {booktitle}
+  {2025 IEEE International Conference on Quantum Computing and Engineering
+  (QCE)}}}\ (\bibinfo {year} {2025})\ pp.\ \bibinfo {pages} {1043--1051},\
+  \Eprint {https://arxiv.org/abs/2504.18141} {arXiv:2504.18141} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Craddock}\ \emph {et~al.}(2024)\citenamefont
+  {Craddock}, \citenamefont {Lazenby}, \citenamefont {Portmann}, \citenamefont
+  {Sekelsky}, \citenamefont {Flament},\ and\ \citenamefont
+  {Namazi}}]{craddock2024automated}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~N.}\ \bibnamefont
+  {Craddock}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Lazenby}},
+  \bibinfo {author} {\bibfnamefont {G.~B.}\ \bibnamefont {Portmann}}, \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Sekelsky}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Flament}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Namazi}},\ }\bibfield  {title} {\bibinfo
+  {title} {Automated distribution of polarization-entangled photons using
+  deployed {New York City} fibers},\ }\href
+  {https://doi.org/10.1103/PRXQuantum.5.030330} {\bibfield  {journal} {\bibinfo
+   {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages}
+  {030330} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2404.08626} {arXiv:2404.08626} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rahman}\ \emph {et~al.}(2025)\citenamefont {Rahman},
+  \citenamefont {Wasserbeck}, \citenamefont {Goisman}, \citenamefont
+  {Fernandes}, \citenamefont {Kirby}, \citenamefont {Alshowkan}, \citenamefont
+  {Kurtz},\ and\ \citenamefont {Lukens}}]{rahman2025deployed}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Rahman}}, \bibinfo {author} {\bibfnamefont {N.~I.}\ \bibnamefont
+  {Wasserbeck}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Goisman}},
+  \bibinfo {author} {\bibfnamefont {R.~P.}\ \bibnamefont {Fernandes}}, \bibinfo
+  {author} {\bibfnamefont {B.~T.}\ \bibnamefont {Kirby}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Alshowkan}}, \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Kurtz}},\ and\ \bibinfo {author}
+  {\bibfnamefont {J.~M.}\ \bibnamefont {Lukens}},\ }\bibfield  {title}
+  {\bibinfo {title} {Deployed quantum link characterization via {B}ayesian
+  ancilla-assisted process tomography},\ }\href
+  {https://doi.org/10.1364/OL.545625} {\bibfield  {journal} {\bibinfo
+  {journal} {Opt. Lett.}\ }\textbf {\bibinfo {volume} {50}},\ \bibinfo {pages}
+  {2478} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pompili}\ \emph {et~al.}(2021)\citenamefont
+  {Pompili}, \citenamefont {Hermans}, \citenamefont {Baier}, \citenamefont
+  {Beukers}, \citenamefont {Humphreys}, \citenamefont {Schouten}, \citenamefont
+  {Vermeulen}, \citenamefont {Tiggelman}, \citenamefont {dos Santos~Martins},
+  \citenamefont {Dirkse}, \citenamefont {Wehner},\ and\ \citenamefont
+  {Hanson}}]{pompili2021realization}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Pompili}}, \bibinfo {author} {\bibfnamefont {S.~L.~N.}\ \bibnamefont
+  {Hermans}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Baier}},
+  \bibinfo {author} {\bibfnamefont {H.~K.~C.}\ \bibnamefont {Beukers}},
+  \bibinfo {author} {\bibfnamefont {P.~C.}\ \bibnamefont {Humphreys}}, \bibinfo
+  {author} {\bibfnamefont {R.~N.}\ \bibnamefont {Schouten}}, \bibinfo {author}
+  {\bibfnamefont {R.~F.~L.}\ \bibnamefont {Vermeulen}}, \bibinfo {author}
+  {\bibfnamefont {M.~J.}\ \bibnamefont {Tiggelman}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {dos Santos~Martins}}, \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Dirkse}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Wehner}},\ and\ \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Hanson}},\ }\bibfield  {title} {\bibinfo {title}
+  {Realization of a multinode quantum network of remote solid-state qubits},\
+  }\href {https://doi.org/10.1126/science.abg1919} {\bibfield  {journal}
+  {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume} {372}},\ \bibinfo
+  {pages} {259} (\bibinfo {year} {2021})},\ \Eprint
+  {https://arxiv.org/abs/2102.04471} {arXiv:2102.04471} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Krutyanskiy}\ \emph {et~al.}(2023)\citenamefont
+  {Krutyanskiy}, \citenamefont {Galli}, \citenamefont {Krcmarsky},
+  \citenamefont {Baier}, \citenamefont {Fioretto}, \citenamefont {Pu},
+  \citenamefont {Mazloom}, \citenamefont {Sekatski}, \citenamefont {Canteri},
+  \citenamefont {Teller}, \citenamefont {Schupp}, \citenamefont {Bate},
+  \citenamefont {Meraner}, \citenamefont {Sangouard}, \citenamefont {Lanyon},\
+  and\ \citenamefont {Northup}}]{krutyanskiy2023entanglement}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Krutyanskiy}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Galli}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Krcmarsky}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Baier}}, \bibinfo {author}
+  {\bibfnamefont {D.~A.}\ \bibnamefont {Fioretto}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Pu}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Mazloom}}, \bibinfo {author} {\bibfnamefont
+  {P.}~\bibnamefont {Sekatski}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Canteri}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Teller}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Schupp}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Bate}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Meraner}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Sangouard}},
+  \bibinfo {author} {\bibfnamefont {B.~P.}\ \bibnamefont {Lanyon}},\ and\
+  \bibinfo {author} {\bibfnamefont {T.~E.}\ \bibnamefont {Northup}},\
+  }\bibfield  {title} {\bibinfo {title} {Entanglement of trapped-ion qubits
+  separated by 230 meters},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.130.050803} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {130}},\
+  \bibinfo {pages} {050803} (\bibinfo {year} {2023})},\ \Eprint
+  {https://arxiv.org/abs/2208.14907} {arXiv:2208.14907} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Knaut}\ \emph {et~al.}(2024)\citenamefont {Knaut},
+  \citenamefont {Suleymanzade}, \citenamefont {Wei}, \citenamefont {Assumpcao},
+  \citenamefont {Stas}, \citenamefont {Huan}, \citenamefont {Machielse},
+  \citenamefont {Knall}, \citenamefont {Sutula}, \citenamefont {Baranes},
+  \citenamefont {Sinclair}, \citenamefont {De-Eknamkul}, \citenamefont
+  {Levonian}, \citenamefont {Bhaskar}, \citenamefont {Park}, \citenamefont
+  {Lon{\v{c}}ar},\ and\ \citenamefont {Lukin}}]{knaut2024entanglement}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~M.}\ \bibnamefont
+  {Knaut}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Suleymanzade}},
+  \bibinfo {author} {\bibfnamefont {Y.-C.}\ \bibnamefont {Wei}}, \bibinfo
+  {author} {\bibfnamefont {D.~R.}\ \bibnamefont {Assumpcao}}, \bibinfo {author}
+  {\bibfnamefont {P.-J.}\ \bibnamefont {Stas}}, \bibinfo {author}
+  {\bibfnamefont {Y.~Q.}\ \bibnamefont {Huan}}, \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Machielse}}, \bibinfo {author}
+  {\bibfnamefont {E.~N.}\ \bibnamefont {Knall}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Sutula}}, \bibinfo {author} {\bibfnamefont
+  {G.}~\bibnamefont {Baranes}}, \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Sinclair}}, \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {De-Eknamkul}}, \bibinfo {author} {\bibfnamefont {D.~S.}\
+  \bibnamefont {Levonian}}, \bibinfo {author} {\bibfnamefont {M.~K.}\
+  \bibnamefont {Bhaskar}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Park}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Lon{\v{c}}ar}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.~D.}\ \bibnamefont {Lukin}},\
+  }\bibfield  {title} {\bibinfo {title} {Entanglement of nanophotonic quantum
+  memory nodes in a telecom network},\ }\href
+  {https://doi.org/10.1038/s41586-024-07252-z} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature}\ }\textbf {\bibinfo {volume} {629}},\ \bibinfo {pages}
+  {573} (\bibinfo {year} {2024})},\ \Eprint {https://arxiv.org/abs/2310.01316}
+  {arXiv:2310.01316} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Antonelli}\ \emph {et~al.}(2011)\citenamefont
+  {Antonelli}, \citenamefont {Shtaif},\ and\ \citenamefont
+  {Brodsky}}]{antonelli2011sudden}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Antonelli}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Shtaif}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Brodsky}},\
+  }\bibfield  {title} {\bibinfo {title} {Sudden death of entanglement induced
+  by polarization mode dispersion},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.106.080404} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {106}},\
+  \bibinfo {pages} {080404} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kucera}\ \emph {et~al.}(2024)\citenamefont {Kucera},
+  \citenamefont {Haen}, \citenamefont {Arensk{\"o}tter}, \citenamefont {Bauer},
+  \citenamefont {Meiers}, \citenamefont {Sch{\"a}fer}, \citenamefont {Boland},
+  \citenamefont {Yahyapour}, \citenamefont {Lessing}, \citenamefont
+  {Holzwarth}, \citenamefont {Becher},\ and\ \citenamefont
+  {Eschner}}]{kucera2024demonstration}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Kucera}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Haen}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Arensk{\"o}tter}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Bauer}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Meiers}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Sch{\"a}fer}}, \bibinfo {author}
+  {\bibfnamefont {R.}~\bibnamefont {Boland}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Yahyapour}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Lessing}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Holzwarth}}, \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Becher}},\ and\ \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Eschner}},\ }\bibfield  {title} {\bibinfo {title}
+  {Demonstration of quantum network protocols over a 14-km urban fiber link},\
+  }\href {https://doi.org/10.1038/s41534-024-00886-x} {\bibfield  {journal}
+  {\bibinfo  {journal} {npj Quantum Inf.}\ }\textbf {\bibinfo {volume} {10}},\
+  \bibinfo {pages} {88} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Haen}(2024)}]{kucera2024data}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Haen}},\ }\href@noop {} {\bibinfo {title} {Data from ``demonstration of
+  quantum network protocols over a 14-km urban fiber link''}},\ \bibinfo
+  {howpublished} {Zenodo, doi:10.5281/zenodo.13369496} (\bibinfo {year}
+  {2024}),\ \bibinfo {note} {cC-BY 4.0; files PolarizationDrift.zip and
+  PolarizationDriftAfterStab.zip}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bradley}\ \emph {et~al.}(2022)\citenamefont
+  {Bradley}, \citenamefont {de~Bone}, \citenamefont {M{\"o}ller}, \citenamefont
+  {Baier}, \citenamefont {Degen}, \citenamefont {Loenen}, \citenamefont
+  {Bartling}, \citenamefont {Markham}, \citenamefont {Twitchen}, \citenamefont
+  {Hanson}, \citenamefont {Elkouss},\ and\ \citenamefont
+  {Taminiau}}]{bradley2022robust}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~E.}\ \bibnamefont
+  {Bradley}}, \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont
+  {de~Bone}}, \bibinfo {author} {\bibfnamefont {P.~F.~W.}\ \bibnamefont
+  {M{\"o}ller}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Baier}},
+  \bibinfo {author} {\bibfnamefont {M.~J.}\ \bibnamefont {Degen}}, \bibinfo
+  {author} {\bibfnamefont {S.~J.~H.}\ \bibnamefont {Loenen}}, \bibinfo {author}
+  {\bibfnamefont {H.~P.}\ \bibnamefont {Bartling}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Markham}}, \bibinfo {author} {\bibfnamefont
+  {D.~J.}\ \bibnamefont {Twitchen}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Hanson}}, \bibinfo {author} {\bibfnamefont
+  {D.}~\bibnamefont {Elkouss}},\ and\ \bibinfo {author} {\bibfnamefont {T.~H.}\
+  \bibnamefont {Taminiau}},\ }\bibfield  {title} {\bibinfo {title} {Robust
+  quantum-network memory based on spin qubits in isotopically engineered
+  diamond},\ }\href {https://doi.org/10.1038/s41534-022-00637-w} {\bibfield
+  {journal} {\bibinfo  {journal} {npj Quantum Inf.}\ }\textbf {\bibinfo
+  {volume} {8}},\ \bibinfo {pages} {122} (\bibinfo {year} {2022})}\BibitemShut
+  {NoStop}%
+\end{thebibliography}%

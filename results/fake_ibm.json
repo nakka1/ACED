@@ -1,0 +1,397 @@
+{
+  "backend": "fake_torino",
+  "layout": [
+    99,
+    81,
+    92,
+    80
+  ],
+  "shots": 8000,
+  "mean_2q_gates_per_circuit": 11.0,
+  "cal_2q_error": [
+    0.003746277807441689,
+    0.0030717746294250947,
+    0.003746277807441689,
+    0.0030717746294250947,
+    0.003179013062684477,
+    0.003179013062684477
+  ],
+  "cal_readout": [
+    0.009521484375,
+    0.00537109375,
+    0.009033203125,
+    0.02294921875
+  ],
+  "effective_noise": {
+    "p1": 0.0002426946946468823,
+    "p2_eff": 0.02222698023737855,
+    "pm_eff": 0.008506298647134734
+  },
+  "rmse_test_ideal": 0.027370749236447642,
+  "rmse_test_fitted": 0.001578658293497082,
+  "rows": [
+    {
+      "state": "werner_0.90",
+      "split": "cal",
+      "frame": 0,
+      "measured": 0.8466433333333323,
+      "ideal": 0.8755555555555555,
+      "fitted": 0.8454352348324082
+    },
+    {
+      "state": "werner_0.90",
+      "split": "cal",
+      "frame": 1,
+      "measured": 0.846111388888889,
+      "ideal": 0.8755555555555555,
+      "fitted": 0.8454352348324082
+    },
+    {
+      "state": "werner_0.90",
+      "split": "cal",
+      "frame": 2,
+      "measured": 0.8471724999999993,
+      "ideal": 0.8755555555555555,
+      "fitted": 0.8454352348324082
+    },
+    {
+      "state": "werner_0.90",
+      "split": "cal",
+      "frame": 3,
+      "measured": 0.8461043055555552,
+      "ideal": 0.8755555555555555,
+      "fitted": 0.8454352348324082
+    },
+    {
+      "state": "werner_0.90",
+      "split": "cal",
+      "frame": 4,
+      "measured": 0.8438672222222219,
+      "ideal": 0.8755555555555555,
+      "fitted": 0.8454352348324082
+    },
+    {
+      "state": "werner_0.90",
+      "split": "cal",
+      "frame": 5,
+      "measured": 0.8424537499999998,
+      "ideal": 0.8755555555555555,
+      "fitted": 0.8454352348324082
+    },
+    {
+      "state": "dephasing",
+      "split": "cal",
+      "frame": 0,
+      "measured": 0.9245025125000007,
+      "ideal": 0.9608,
+      "fitted": 0.9238429011529479
+    },
+    {
+      "state": "dephasing",
+      "split": "cal",
+      "frame": 1,
+      "measured": 0.7809330374999991,
+      "ideal": 0.8041999999999999,
+      "fitted": 0.7798025402142508
+    },
+    {
+      "state": "dephasing",
+      "split": "cal",
+      "frame": 2,
+      "measured": 0.7807712500000004,
+      "ideal": 0.8041999999999999,
+      "fitted": 0.7798025402142506
+    },
+    {
+      "state": "dephasing",
+      "split": "cal",
+      "frame": 3,
+      "measured": 0.7801860249999999,
+      "ideal": 0.8041999999999999,
+      "fitted": 0.7798025402142508
+    },
+    {
+      "state": "dephasing",
+      "split": "cal",
+      "frame": 4,
+      "measured": 0.7784866375000006,
+      "ideal": 0.8041999999999999,
+      "fitted": 0.7798025402142506
+    },
+    {
+      "state": "dephasing",
+      "split": "cal",
+      "frame": 5,
+      "measured": 0.9206390375,
+      "ideal": 0.9608,
+      "fitted": 0.9238429011529479
+    },
+    {
+      "state": "bitflip",
+      "split": "cal",
+      "frame": 0,
+      "measured": 0.7814267625000004,
+      "ideal": 0.8042,
+      "fitted": 0.7798025402142507
+    },
+    {
+      "state": "bitflip",
+      "split": "cal",
+      "frame": 1,
+      "measured": 0.7665408124999998,
+      "ideal": 0.7888,
+      "fitted": 0.7656376515906494
+    },
+    {
+      "state": "bitflip",
+      "split": "cal",
+      "frame": 2,
+      "measured": 0.9086336125000002,
+      "ideal": 0.9418,
+      "fitted": 0.9063667398640892
+    },
+    {
+      "state": "bitflip",
+      "split": "cal",
+      "frame": 3,
+      "measured": 0.9074044250000006,
+      "ideal": 0.9418,
+      "fitted": 0.9063667398640892
+    },
+    {
+      "state": "bitflip",
+      "split": "cal",
+      "frame": 4,
+      "measured": 0.7640921500000003,
+      "ideal": 0.7888,
+      "fitted": 0.7656376515906496
+    },
+    {
+      "state": "bitflip",
+      "split": "cal",
+      "frame": 5,
+      "measured": 0.7769956874999996,
+      "ideal": 0.8042,
+      "fitted": 0.7798025402142506
+    },
+    {
+      "state": "Y_dominant",
+      "split": "test",
+      "frame": 0,
+      "measured": 0.7668351999999999,
+      "ideal": 0.7887999999999998,
+      "fitted": 0.7656376515906493
+    },
+    {
+      "state": "Y_dominant",
+      "split": "test",
+      "frame": 1,
+      "measured": 0.8893891,
+      "ideal": 0.9232,
+      "fitted": 0.8892584977602592
+    },
+    {
+      "state": "Y_dominant",
+      "split": "test",
+      "frame": 2,
+      "measured": 0.7671559000000002,
+      "ideal": 0.7887999999999998,
+      "fitted": 0.7656376515906493
+    },
+    {
+      "state": "Y_dominant",
+      "split": "test",
+      "frame": 3,
+      "measured": 0.7659369499999994,
+      "ideal": 0.7887999999999998,
+      "fitted": 0.7656376515906494
+    },
+    {
+      "state": "Y_dominant",
+      "split": "test",
+      "frame": 4,
+      "measured": 0.8876088000000001,
+      "ideal": 0.9232,
+      "fitted": 0.8892584977602592
+    },
+    {
+      "state": "Y_dominant",
+      "split": "test",
+      "frame": 5,
+      "measured": 0.7628009499999995,
+      "ideal": 0.7887999999999998,
+      "fitted": 0.7656376515906494
+    },
+    {
+      "state": "anisotropic",
+      "split": "test",
+      "frame": 0,
+      "measured": 0.8255651499999995,
+      "ideal": 0.8527999999999998,
+      "fitted": 0.8245047211952254
+    },
+    {
+      "state": "anisotropic",
+      "split": "test",
+      "frame": 1,
+      "measured": 0.7394522499999999,
+      "ideal": 0.7591999999999999,
+      "fitted": 0.738411631898533
+    },
+    {
+      "state": "anisotropic",
+      "split": "test",
+      "frame": 2,
+      "measured": 0.7956891999999998,
+      "ideal": 0.82,
+      "fitted": 0.7943353480228802
+    },
+    {
+      "state": "anisotropic",
+      "split": "test",
+      "frame": 3,
+      "measured": 0.7948405999999995,
+      "ideal": 0.82,
+      "fitted": 0.7943353480228804
+    },
+    {
+      "state": "anisotropic",
+      "split": "test",
+      "frame": 4,
+      "measured": 0.7370691500000001,
+      "ideal": 0.7591999999999999,
+      "fitted": 0.7384116318985329
+    },
+    {
+      "state": "anisotropic",
+      "split": "test",
+      "frame": 5,
+      "measured": 0.8215520500000002,
+      "ideal": 0.8527999999999998,
+      "fitted": 0.8245047211952254
+    },
+    {
+      "state": "high_F",
+      "split": "test",
+      "frame": 0,
+      "measured": 0.9075822624999996,
+      "ideal": 0.9417999999999999,
+      "fitted": 0.9063667398640891
+    },
+    {
+      "state": "high_F",
+      "split": "test",
+      "frame": 1,
+      "measured": 0.8899796124999996,
+      "ideal": 0.9232,
+      "fitted": 0.8892584977602592
+    },
+    {
+      "state": "high_F",
+      "split": "test",
+      "frame": 2,
+      "measured": 0.9083462124999997,
+      "ideal": 0.9417999999999999,
+      "fitted": 0.9063667398640891
+    },
+    {
+      "state": "high_F",
+      "split": "test",
+      "frame": 3,
+      "measured": 0.9072709249999992,
+      "ideal": 0.9417999999999999,
+      "fitted": 0.9063667398640891
+    },
+    {
+      "state": "high_F",
+      "split": "test",
+      "frame": 4,
+      "measured": 0.8876056500000001,
+      "ideal": 0.9232,
+      "fitted": 0.8892584977602592
+    },
+    {
+      "state": "high_F",
+      "split": "test",
+      "frame": 5,
+      "measured": 0.903286787499999,
+      "ideal": 0.9417999999999999,
+      "fitted": 0.9063667398640891
+    },
+    {
+      "state": "low_F",
+      "split": "test",
+      "frame": 0,
+      "measured": 0.794961875,
+      "ideal": 0.82,
+      "fitted": 0.7943353480228805
+    },
+    {
+      "state": "low_F",
+      "split": "test",
+      "frame": 1,
+      "measured": 0.6666681250000001,
+      "ideal": 0.68,
+      "fitted": 0.6655636332628703
+    },
+    {
+      "state": "low_F",
+      "split": "test",
+      "frame": 2,
+      "measured": 0.6660743749999996,
+      "ideal": 0.68,
+      "fitted": 0.6655636332628703
+    },
+    {
+      "state": "low_F",
+      "split": "test",
+      "frame": 3,
+      "measured": 0.6655859375000002,
+      "ideal": 0.68,
+      "fitted": 0.6655636332628703
+    },
+    {
+      "state": "low_F",
+      "split": "test",
+      "frame": 4,
+      "measured": 0.664538125000001,
+      "ideal": 0.68,
+      "fitted": 0.6655636332628703
+    },
+    {
+      "state": "low_F",
+      "split": "test",
+      "frame": 5,
+      "measured": 0.7914190624999998,
+      "ideal": 0.82,
+      "fitted": 0.7943353480228805
+    }
+  ],
+  "estimation": {
+    "q_hidden": [
+      0.84,
+      0.06,
+      0.08,
+      0.02
+    ],
+    "attempts_per_frame": 3000,
+    "fitted_noise_model": {
+      "q_est": [
+        0.8437305268031328,
+        0.057700717799385806,
+        0.07693828870922387,
+        0.021630466688258392
+      ],
+      "trace_distance": 0.005360993491390756
+    },
+    "noiseless_model": {
+      "q_est": [
+        0.8239648120622189,
+        0.06455319375747197,
+        0.08233112780829947,
+        0.029150866372008886
+      ],
+      "trace_distance": 0.01603518793778068
+    }
+  }
+}

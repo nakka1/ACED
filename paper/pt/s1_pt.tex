@@ -1,0 +1,191 @@
+\begin{document}
+\title{Material Suplementar de ``O que os anúncios podem e não podem revelar: destilação de emaranhamento em malha fechada em enlaces que derivam''}
+\author{Alexandre O. S. Santos}
+\affiliation{Latin America Quantum Computing Center (LAQCC), SENAI CIMATEC, Salvador, Bahia, Brazil}
+\affiliation{Quantum Industrial Innovation (QuIIN), SENAI CIMATEC, Salvador, Bahia, Brazil}
+\maketitle
+\onecolumngrid
+Este Material Suplementar contém as demonstrações, os detalhes do controlador e do benchmark e todos os resultados que o texto principal apenas resume. As referências ao texto principal são marcadas com ``texto principal'' (p.ex.\ texto principal, \cref{M-prop:ident}). As Seções~\ref{sec:proofs}--\ref{sec:controller} tratam da teoria e do algoritmo; a \cref{tab:variants_gloss} define todas as variantes do controlador. As Seções~\ref{sec:protocol}--\ref{sec:hw} apresentam os resultados da etapa de desenvolvimento: o benchmark do caso de estresse nas sementes de desenvolvimento 0--11 e nas sementes reservadas 100--111, compensação, calibração, regras de decisão, orçamento de pares, sensibilidade, o regime de anisotropia fraca, robustez, ruído não unital, simulações de eventos discretos e o teste em hardware. As Seções~\ref{app:impl}--\ref{app:params} apresentam a implementação e os parâmetros, e as Seções~\ref{sec:mapdetails}--\ref{sec:prereg}, o mapa de regimes, a plataforma de banda estreita e o estudo pré-especificado (sementes 300--305, 400--411 e 200--211). Salvo indicação em contrário, as razões em relação ao oráculo são médias das razões por execução nas Seções~\ref{sec:protocol}--\ref{sec:hw} e razões da vazão útil agregada nas análises pré-especificadas e posteriores; as duas diferem em no máximo cerca de dois pontos.
+\twocolumngrid
+
+
+\section{Demonstrações}\label{sec:proofs}\label{app:proofs}
+%==========================================================================
+
+\paragraph{Ponto de equilíbrio, \cref{M-eq:ideal}.}
+Impor $F'=F$ na \cref{M-eq:ideal} fornece $F^2+e^2=F\,[(F+e)^2+(1-F-e)^2]$, isto é,
+$(1-2F)\,e^2+2F(1-2F)\,e-F(1-2F)(1-F)=0$.
+Para $F>1/2$, podemos dividir por $1-2F$, o que resulta em $e^2+2Fe-F(1-F)=0$, com a raiz admissível
+\begin{equation}\label{eq:breakeven}
+e^\star(F)=\sqrt F-F .
+\end{equation}
+Quando $F\to1$, $e^\star\simeq(1-F)/2$.
+
+\paragraph{Demonstração da \cref{M-prop:cov}.}
+(a)~Todo estado de Bell é autovetor de cada Pauli bilateral $P\otimes P^*$, e os quatro padrões de sinais são distintos. Tomar a média de $\rho$ sobre as conjugações por $\{P\otimes P^*\}$ elimina, portanto, todos os elementos de Bell fora da diagonal, de modo que $\mathcal T(\rho)=\frac14\sum_P(P\otimes P^*)\rho(P\otimes P^*)^\dagger$.
+(b)~Toda operação em uma rodada mapeia um Pauli bilateral em sua entrada em um Pauli bilateral em sua saída.
+O referencial $U\otimes U^*$ satisfaz $(U\otimes U^*)(P\otimes P^*)(U\otimes U^*)^\dagger=P'\otimes P'^*$ com $P'=UPU^\dagger$.
+O CNOT bilateral é $\mathrm{CNOT}_A\otimes\mathrm{CNOT}_B$ com um CNOT real, de modo que mapeia $(P_1\otimes P_1^*)\otimes(P_2\otimes P_2^*)$ em um produto da mesma forma.
+Canais de Pauli comutam com conjugações de Pauli.
+(c)~Um Pauli bilateral $P\otimes P^*$ no par alvo comuta com $Z_A$ e com $Z_B$ ($P=I,Z$) ou anticomuta com ambos ($P=X,Y$). Portanto, ele não inverte nenhum dos resultados de Alice e de Bob ou inverte ambos, e o anúncio (\emph{herald}) é invariante.
+Combinando (a)--(c): para Paulis bilaterais $\Pi_1,\Pi_2$ nas duas entradas, a saída pós-selecionada não normalizada satisfaz $\Lambda(\Pi_1\rho_1\Pi_1^\dagger\otimes\Pi_2\rho_2\Pi_2^\dagger)=\Pi'\,\Lambda(\rho_1\otimes\rho_2)\,\Pi'^\dagger$ para algum Pauli bilateral $\Pi'$ no par mantido. O traço, que é a probabilidade de anúncio, não se altera. O mesmo ocorre com as populações de Bell, pois $\Pi'$ é diagonal na base de Bell com autovalores $\pm1$ [parte (a)].
+Tomar a média sobre $\Pi_1,\Pi_2$ mostra que $\mathcal T(\rho_1)\otimes\mathcal T(\rho_2)$ fornece a mesma probabilidade de anúncio e as mesmas populações de saída que $\rho_1\otimes\rho_2$.
+A indução sobre as rodadas completa a demonstração. As duas entradas de uma rodada posterior descendem de conjuntos disjuntos de pares brutos e são, portanto, independentes, e, pelo mesmo argumento, essa rodada depende apenas de suas populações de Bell.
+A afirmação é verificada numericamente para canais de Pauli de quatro qubits aleatórios e correlacionados em \texttt{tests/test\_dmtruth.py}.
+
+\paragraph{Demonstração da \cref{M-prop:comp}.}
+Para $\ket{\Phi^+}$, a matriz de correlação é $D=\langle\sigma_i\otimes\sigma_j\rangle=\mathrm{diag}(1,-1,1)$, e o par $(\mathcal E\otimes\mathrm{id})(\ket{\Phi^+}\!\bra{\Phi^+})$ tem matriz de correlação $MD$. Como $F=\frac14(1+\langle XX\rangle-\langle YY\rangle+\langle ZZ\rangle)=\frac14[1+\operatorname{tr}(MDD)]$, obtemos $F=(1+\operatorname{tr}M)/4$.
+Um unitário $U$ no primeiro fóton após o canal mapeia $M\mapsto R_UM$ com $R_U\in SO(3)$, e todo elemento de $SO(3)$ surge dessa forma. Um unitário $V$ no segundo fóton satisfaz $(\mathrm{id}\otimes V)\ket{\Phi^+}=(V^{\mathsf T}\otimes\mathrm{id})\ket{\Phi^+}$ e, portanto, mapeia $M\mapsto MR'$ com $R'\in SO(3)$. As fidelidades alcançáveis são $\frac14[1+\operatorname{tr}(RMR')]=\frac14[1+\operatorname{tr}(R'RM)]$, de modo que basta maximizar $\operatorname{tr}(RM)$ sobre $R\in SO(3)$. Com a decomposição em valores singulares $M=U\Sigma W^{\mathsf T}$, o máximo é $s_1+s_2+\operatorname{sgn}(\det M)\,s_3$, atingido em $R=W\,\mathrm{diag}(1,1,\operatorname{sgn}\det M)\,U^{\mathsf T}$ (a desigualdade do traço de von Neumann restrita a $SO(3)$, a solução de Kabsch). O ganho se anula exatamente quando $R=\mathbb{I}$ atinge o máximo, o que ocorre se $M$ for simétrica positiva semidefinida.
+Para uma rotação seguida de despolarização, $M=(1-\lambda)R_\alpha$ tem três valores singulares $1-\lambda$ e $\det M>0$, de modo que $F_{\rm comp}-F=\frac14(1-\lambda)[3-(1+2\cos\alpha)]=(1-\lambda)\sin^2(\alpha/2)$. O desfasamento por PMD [\cref{M-eq:pmd}] tem $M=\bm n\bm n^{\mathsf T}+(1-2p)(\mathbb{I}-\bm n\bm n^{\mathsf T})$, que é simétrica com autovalores $1,1-2p,1-2p\ge0$; compô-lo com despolarização ou com desfasamento em torno do mesmo eixo mantém $M$ simétrica positiva semidefinida. As fórmulas são verificadas contra uma busca exaustiva sobre unitários locais aplicados à matriz densidade em \texttt{tests/test\_rev2.py}.
+
+\paragraph{Demonstração do \cref{lem:partner}.}
+Seja $\sigma:(x,z)\mapsto(x,z\oplus x)$ a troca dos rótulos $X$ e $Y$. O referencial parceiro é $f'=\sigma\circ f$.
+Rotulemos os bits dos pares fonte e alvo após o CNOT por $(x_{\rm S},z_{\rm S})$ e $(x_{\rm T},z_{\rm T})$. Aplicar $\sigma$ a ambas as entradas antes do CNOT bilateral equivale a aplicar primeiro o CNOT e depois o mapa linear $G$: $z_{\rm S}\mapsto z_{\rm S}\oplus x_{\rm T}$, $z_{\rm T}\mapsto z_{\rm T}\oplus x_{\rm T}\oplus x_{\rm S}$. Aqui, $x_{\rm T}=x_1\oplus x_2$ é o bit anunciado.
+Se o anúncio estiver correto ($x_{\rm T}=0$), $G$ age trivialmente sobre o par mantido, e desfazer $f'$ em vez de $f$ aplica $\sigma$ à saída. Isso fornece os mesmos $F'$ e $P$, com os pesos de saída $X$ e $Y$ trocados.
+A despolarização de um qubit antes do CNOT é invariante sob $\sigma$. A despolarização de dois qubits dos dois qubits de Alice (ou de Bob) após o CNOT soma aos rótulos conjuntos um elemento não nulo uniformemente aleatório de $\mathbb Z_2^4$, o que é invariante sob qualquer bijeção linear e, em particular, sob $G$. Falhas globais e o desfasamento do par mantido também são invariantes. Isso demonstra (i). O ruído de um qubit no alvo após o CNOT não é $G$-invariante; suas componentes $X$ e $Y$ agem como erros de leitura.
+Com erros de leitura, eventos aceitos com $x_{\rm T}=1$ ocorrem com probabilidade $m$. Para eles, $G$ inverte $z$ do par mantido.
+A enumeração dos pares de entrada aceitos fornece a \cref{eq:readout}, e $F'_f-F'_{f'}=m[(q_Iq_X+q_Zq_Y)-(q_Iq_Y+q_Zq_X)]/P=m(q_X-q_Y)(q_I-q_Z)/P$.
+As formas fechadas concordam com o mapa exato até a precisão de máquina (os testes em \texttt{tests/test\_theory.py} impõem $10^{-12}$).
+
+\paragraph{Demonstração da \cref{prop:track}.}
+Para um passeio aleatório escalar com incrementos gaussianos aditivos, a recursão de Cram\'er--Rao a posteriori da Ref.~\cite{tichavsky1998posterior} é $J_{t+1}=(\sigma^2+J_t^{-1})^{-1}+\E[-\partial_\vartheta^2\log p(\text{data}_{t+1}\mid\vartheta)]$. Com $n$ anúncios de Bernoulli independentes, o último termo é $n\,\E\,\mathcal I(\vartheta_{t+1})$.
+Com $\mathcal I$ constante, o ponto fixo é o filtro de Kalman em estado estacionário com variância de medida $V=1/(n\mathcal I)$. A variância predita é $\Sigma^-=\frac{\sigma^2}{2}(1+\sqrt{1+4V/\sigma^2})$ e a variância filtrada é $J^{-1}=\Sigma^+=\Sigma^-V/(\Sigma^-+V)=\Sigma^--\sigma^2$, o que fornece a \cref{eq:track}. Para $\sigma^2\ll V$, $\Sigma^+\simeq\sigma\sqrt V$ por baixo.
+
+\section{Leitura, informação e rastreamento}\label{sec:theory2}
+\subsection{A leitura quebra a degenerescência de referenciais}\label{sec:partner}
+
+\begin{lemma}[Referenciais parceiros]\label{lem:partner}
+Sejam $f\neq f'$ referenciais que compartilham o erro não detectado $u$.
+(i)~Suponha que o ruído que atua antes do CNOT bilateral seja invariante sob a troca dos rótulos $X$ e $Y$ de cada par, e que o ruído que atua entre o CNOT e a medida seja invariante sob a reatribuição de rótulos $G$ definida na \cref{app:proofs}. Suponha também que não haja erros de leitura. O modelo da \cref{M-sec:model} satisfaz essas condições: despolarização após a rotação de referencial, despolarização de dois qubits após o CNOT, falhas globais e desfasamento do par mantido. Então $f$ e $f'$ fornecem a mesma probabilidade de sucesso e a mesma fidelidade de saída, e suas saídas diferem apenas pela troca dos dois pesos de erro detectado.
+(ii)~Com erros de leitura (inversão de paridade $m$) e operações de resto ideais, os pesos de saída não normalizados no referencial rotacionado são
+\begin{align}
+\tilde q'_I&=(1-m)(q_I^2+q_Z^2)+m(q_Iq_X+q_Zq_Y),\nonumber\\
+\tilde q'_Z&=2(1-m)q_Iq_Z+m(q_Iq_Y+q_Zq_X),\nonumber\\
+\tilde q'_X&=(1-m)(q_X^2+q_Y^2)+m(q_Xq_I+q_Yq_Z),\nonumber\\
+\tilde q'_Y&=2(1-m)q_Xq_Y+m(q_Xq_Z+q_Yq_I),\label{eq:readout}
+\end{align}
+com $P=\sum_b\tilde q'_b$ igual para $f$ e $f'$. As fidelidades diferem por
+\begin{equation}\label{eq:partner}
+F'_f-F'_{f'}=\frac{m\,(q_X-q_Y)(F-e_u)}{P},
+\end{equation}
+em que $q_I,q_X,q_Z,q_Y$ denotam agora os pesos no referencial rotacionado de $f$, de modo que $q_Z=e_u$. Qualquer ruído que inverta apenas o bit medido do alvo, por exemplo um erro $X$ ou $Y$ de um qubit imediatamente antes da medida, atua como uma contribuição adicional a $m$.
+\end{lemma}
+
+Quando a paridade é lida incorretamente, um par com um erro no alvo na posição $X$ e uma fonte $\ket{\Phi^+}$ sobrevive como $\ket{\Phi^+}$, ao passo que um erro no alvo na posição $Y$ deixa uma inversão de fase na fonte.
+O melhor parceiro, portanto, coloca o maior erro detectado na posição $X$.
+Com leitura ideal e ruído que satisfaça (i), os seis referenciais colapsam em três classes de equivalência, e a escolha se reduz a selecionar o erro não detectado. Com leitura realista, os seis referenciais são ações distintas [\cref{M-fig:theory}(b)]. O \ACED{} busca entre todos os seis.
+
+\subsection{Informação e rastreamento}\label{sec:info}
+
+Cada anúncio é um ensaio de Bernoulli com probabilidade de sucesso $h(x_u)$ dada pela \cref{M-eq:herald}. Sua informação de Fisher sobre $x_u$ é
+\begin{equation}
+\mathcal I(x_u)=\frac{h'(x_u)^2}{h(1-h)},\qquad h'(x_u)=2\beta_f(2x_u-1).
+\end{equation}
+Para o dispositivo NISQ em $x_u=0{,}9$, $\mathcal I=\nmFisherNISQ$ por anúncio [\cref{M-fig:theory}(d)].
+Um par sacrificado medido em $Z\otimes Z$ com o mesmo erro de leitura carrega \nmFisherTomo\ sobre o mesmo funcional ($x_Z$).
+Um anúncio usa dois pares, de modo que, por par, carrega cerca de $\mathcal I/2$, aproximadamente um quarto a menos que uma medida $Z\otimes Z$ sacrificada. A vantagem dos anúncios, portanto, não é a informação por par, mas o custo. O par alvo de uma rodada é consumido pelo protocolo de qualquer forma, de modo que uma época de $N$ pares fornece $\approx N/2$ anúncios de primeira rodada sem sacrificar nenhum par para estimação.
+
+\begin{proposition}[Referência para o rastreamento]\label{prop:track}
+Seja $\vartheta_t$ (uma coordenada $x_u$ do estado do enlace) um passeio aleatório gaussiano com variância de incremento $\sigma^2$ por época, e suponha que cada época forneça $n$ anúncios condicionalmente independentes com probabilidade de sucesso $h(\vartheta_t)$. Qualquer estimador $\hat\vartheta_t$ que use os anúncios até a época $t$, inclusive, satisfaz $\E(\hat\vartheta_t-\vartheta_t)^2\ge J_t^{-1}$, com a recursão de Cram\'er--Rao a posteriori~\cite{tichavsky1998posterior}
+\begin{equation}
+J_{t+1}=\left(\sigma^2+J_t^{-1}\right)^{-1}+n\,\E\,\mathcal I(\vartheta_{t+1}).
+\end{equation}
+Se $\mathcal I$ for aproximadamente constante, a cota estacionária é
+\begin{align}
+\mathrm{RMSE}^2\ &\ge\ \Sigma^+=\frac{\sigma^2}{2}\left(\sqrt{1+\frac{4V}{\sigma^2}}-1\right)\ \simeq\ \sigma\sqrt{V},\label{eq:track}\\
+V&\equiv\frac1{n\,\mathcal I},\nonumber
+\end{align}
+em que a aproximação vale para $\sigma^2\ll V$. Uma predição para a próxima época, que é o que o planejador usa, tem a cota maior $\Sigma^++\sigma^2$.
+\end{proposition}
+
+O ponto fixo da recursão é o filtro de Kalman estacionário com variância de medida $V$.
+O modelo é local. Ele trata $x_u$ como um passeio gaussiano ilimitado, ao passo que $x_u\in(1/2,1]$; $h$ é simétrica sob $x_u\mapsto1-x_u$, o que o calibre $x_u>1/2$ elimina, e $\mathcal I\to0$ em $x_u=1/2$. A cota é, portanto, uma referência para passos pequenos próxima ao ponto de operação, não uma cota global, e diz respeito ao erro quadrático médio de uma coordenada, e não à distância de traço do estado completo. Quando a comparamos com o controlador (\cref{sec:budget}), $\sigma$ é a variação rms por época de $x_u$ em cada cenário, com média sobre $u$, $\mathcal I$ é avaliada em $x_u=0{,}9$ e $n=N/2$.
+No regime de deriva lenta, o RMSE escala, portanto, como $(\sigma^2/n\mathcal I)^{1/4}$, e essa lei $n^{-1/4}$ torna caro o rastreamento da deriva: reduzir o erro à metade exige 16 vezes mais dados.
+Para um esquema que sacrifica pares, esses dados são pagos em pares entregues. Os anúncios não exigem pares adicionais.
+
+\paragraph{O custo dos anúncios.}
+Os anúncios são um subproduto do protocolo produtivo, mas não são gratuitos em todos os sentidos.
+Primeiro, o par alvo de cada rodada é consumido, como em qualquer protocolo de recorrência.
+Segundo, uma rodada mede apenas o funcional selecionado por seu referencial. A informação sobre outras direções precisa ser comprada por exploração, seja alterando a sequência produtiva, seja executando referenciais subótimos para os pares entregues (\cref{M-sec:main}).
+Terceiro, um controlador que continua usando poucos referenciais pode perder identificabilidade nas direções que não mede.
+Quarto, a filtragem e o planejamento exigem computação e acrescentam latência de controle (\cref{M-sec:aced}).
+Ao longo do texto, ``nenhum par sacrificado'' significa apenas que nenhum par é retido da entrega para estimação.
+\Cref{sec:budget} compara a \cref{eq:track} com o erro de rastreamento do \ACED{}.
+
+\section{Detalhes do controlador}\label{sec:controller}
+O \ACED{} (\cref{M-fig:loop,alg:aced}) tem dois componentes.
+
+\paragraph{Filtro.}
+A posterior sobre o estado do enlace é representada por $K=1000$ partículas ponderadas. Cada partícula armazena coordenadas de razão logarítmica aditiva $y=\log(q_{X,Z,Y}/q_I)$, que a mantêm no simplexo, e seu próprio passo de deriva $e^{\eta}$.
+O prior sorteia $F$ uniformemente em $[0{,}51;\,0{,}99]$, divide $1-F$ entre os três erros com uma distribuição de Dirichlet plana e sorteia $e^{\eta}$ de forma log-uniforme em $[0{,}005;\,0{,}4]$.
+Na etapa de predição, cada partícula se move por $y\leftarrow y+e^{\eta}\xi$, com $\xi$ normal padrão, rejeitando movimentos que levariam $F$ abaixo de $1/2$, e o próprio $\eta$ se difunde com desvio padrão de 0,05 por época, truncado ao intervalo do prior.
+As partículas cujo passo corresponde à deriva verdadeira explicam melhor os anúncios e sobrevivem à reamostragem, de modo que o filtro ajusta seu comprimento de memória em tempo real. Isso aumenta o estado com um parâmetro estático, como nas Refs.~\cite{liu2001combined,doucet2001sequential}, embora usemos um passeio aleatório simples em $\eta$ sem encolhimento de kernel.
+Cada partícula é ressorteada independentemente a partir do prior com probabilidade $10^{-2}$ por época e recebe o peso mediano, de modo que saltos súbitos possam ser recapturados.
+A atualização multiplica o peso de cada partícula pela verossimilhança binomial dos anúncios $(n_r,k_r)$, o número de tentativas e de sucessos em cada rodada $r$ da ação executada. As probabilidades de sucesso são as da cadeia de recorrência \emph{completa e ruidosa}, incluindo a dependência não linear das rodadas mais profundas em relação ao estado inteiro, e não apenas a curva de uma rodada da \cref{M-eq:herald}.
+Quando o tamanho efetivo da amostra cai abaixo de $K/2$, reamostramos sistematicamente e adicionamos uma perturbação gaussiana de 0,2 vez a dispersão das partículas por coordenada.
+Na variante \emph{ciente do dispositivo}, cada partícula carrega também dois fatores multiplicativos, log-uniformes em $[1/2{,}5;\,2{,}5]$, que se difundem lentamente (desvio padrão de 0,003 por época no espaço logarítmico). O primeiro escala conjuntamente o erro da porta de dois qubits, $p_2$ e $p_{\mathrm{glob}}$; o segundo escala o erro de leitura $p_m$. No benchmark sintético, $p_{\mathrm{glob}}=0$, de modo que o primeiro fator atua sobre $p_2$. No SeQUeNCe, em que os erros de porta são falhas globais e $p_2=0$, ele atua sobre $p_{\mathrm{glob}}$. $p_1$ não é marginalizado.
+A incerteza em $\beta_f$ (\cref{M-prop:ident}) é, assim, integrada, em vez de fixada.
+\Cref{sec:robust} testa duas extensões: um prior unilateral, no qual os fatores ficam em $[1;\,2{,}5]$, de modo que o dispositivo não possa ser considerado melhor que sua calibração, e um modelo de dispositivo \emph{por referencial} com três parâmetros adicionais, a despolarização extra após a rotação de referencial para referenciais com erro não detectado $X$, $Z$ e $Y$ (prior uniforme em $[0;\,0{,}01]$), que permite que $\beta_f$ dependa do referencial, como observado em hardware (\cref{sec:hw}).
+O Monte Carlo sequencial desse tipo é padrão para a caracterização em tempo real de dispositivos quânticos~\cite{granade2012robust}.
+
+\paragraph{Planejador.}
+No início de cada época, o planejador sorteia $S=128$ amostras da posterior $q^{(k)}$ e avalia, para cada ação $a$ de profundidade no máximo três (259 ações), a fidelidade entregue $F_a(q^{(k)})$ e o rendimento $Y_a(q^{(k)})$. Ele o faz nível a nível sobre a árvore de referenciais, de modo que prefixos compartilhados são calculados uma única vez.
+Ele estima $\hat P_{\mathrm{ok}}(a)=S^{-1}\sum_k\mathbb{I}[F_a(q^{(k)})\ge\Fs]$ e escolhe
+\begin{equation}\label{eq:chance}
+a_t=\arg\max_{a:\,\hat P_{\mathrm{ok}}(a)\ge1-\delta}\ \frac1S\sum_kY_a(q^{(k)}),
+\end{equation}
+que é uma aproximação por média amostral do programa com restrição probabilística~\cite{nemirovski2006convex,luedtke2008sample,pagnoncelli2009sample}. Com $S=128$ amostras, $\hat P_{\mathrm{ok}}$ tem um erro de Monte Carlo de cerca de 0,03 perto de $1-\delta$. A maximização sobre 259 ações também favorece ações cujo $\hat P_{\mathrm{ok}}$ é superestimado. Por isso, não damos nenhuma garantia para amostras finitas e, em vez disso, verificamos a calibração empiricamente (\cref{sec:calib}).
+Se nenhuma ação for factível, o planejador escolhe a ação com o maior $\hat P_{\mathrm{ok}}$ e desempata pelo rendimento; se nenhum estado amostrado atingir $\Fs$ para nenhuma ação ($\hat P_{\mathrm{ok}}=0$ em todos os casos), ele escolhe a ação com a maior fidelidade média a posteriori.
+Esse recurso de contingência é importante. Um recurso de contingência neutro ao risco pode escolher a entrega bruta ($R=0$), que não produz anúncios e deixa o filtro sem dados.
+Uma época de filtragem e planejamento leva $\approx\nmAcedEpochMs$~ms em NumPy com uma única thread. Em uma implantação, o planejamento pode ser feito em pipeline: o plano para a época $t+1$ é calculado enquanto a época $t$ é executada, a partir dos dados até a época $t-1$, de modo que os pares nunca esperam pelo controlador. \Cref{sec:rules} mede o custo desse atraso de uma época.
+
+\begin{figure}[t]
+\small
+\begin{algorithmic}[1]
+\Require partículas $\{y_k,\eta_k,\theta_k,w_k\}_{k=1}^K$, alvo $\Fs$, risco $\delta$
+\State \textbf{predição:} $y_k\leftarrow y_k+e^{\eta_k}\xi_k$; difundir $\eta_k,\theta_k$; ressortear cada partícula a partir do prior com prob.\ $10^{-2}$
+\State sortear $q^{(1..S)}\sim\{w_k\}$; avaliar $F_a,Y_a$ para todas as ações na árvore de referenciais
+\State $\mathcal A_\delta\leftarrow\{a:\hat P_{\mathrm{ok}}(a)\ge1-\delta\}$
+\State $a_t\leftarrow\arg\max_{\mathcal A_\delta}\bar Y_a$ \textbf{se} $\mathcal A_\delta\neq\emptyset$ \textbf{senão} $\arg\max_a\hat P_{\mathrm{ok}}(a)$
+\State executar $a_t$ nos pares da época; registrar os anúncios $(n_r,k_r)_{r\le R}$
+\State \textbf{atualização:} $\log w_k \mathrel{+}= \sum_r\log\mathrm{Bin}\!\left(k_r\mid n_r,P_r(q_k,\theta_k)\right)$; reamostrar se ESS$<K/2$
+\end{algorithmic}
+\caption{\label{alg:aced}\ACED{}, uma época.}
+\end{figure}
+
+\paragraph{Dados operacionais.}
+Em uma rede, os pares esperam na memória enquanto seus parceiros são gerados, de modo que rodadas mais profundas atuam sobre pares mais antigos.
+No cenário de eventos discretos (\cref{sec:seq}), o \ACED{} usa os tempos de armazenamento que observa, dos quais qualquer controlador de nó dispõe, para definir o canal de memória aplicado em cada nível do modelo. Como todas as linhas de base, ele também recebe a especificação nominal do nó: o tempo de coerência da memória, as proporções de erro da memória e as fidelidades nominais de porta e de leitura.
+
+\begin{table*}[t]
+\caption{\label{tab:variants_gloss}Variantes do controlador usadas no texto principal e no MS. Todas as variantes do \ACED{} usam o filtro de partículas sobre os anúncios do protocolo produtivo (1000 partículas, passo de deriva autoajustável) e o planejador com restrição probabilística ($\delta=0{,}1$, $S=128$ amostras da posterior, 259 ações com $R\le3$), salvo indicação em contrário; um ``+'' acrescenta componentes ao \ACED{} simples.}
+\begin{ruledtabular}
+\footnotesize
+\begin{tabular}{p{0.28\textwidth}p{0.66\textwidth}}
+Nome & Componentes\\
+\colrule
+\ACED{} & filtro + planejador com restrição probabilística; modelo nominal do dispositivo\\
+\ACED{}, ciente do dispositivo & + fatores multiplicativos sobre $p_2$ (ou $p_{\rm glob}$) e $p_m$, prior log-uniforme em $[1/2{,}5;\,2{,}5]$\\
+\quad prior $\ge1$ (piso) & fatores do dispositivo restritos a $[1;\,2{,}5]$\\
+\quad por referencial & + despolarização extra após a rotação de referencial por erro não detectado, prior uniforme em $[0;\,0{,}01]$\\
+\quad calibração do par mantido & desfasamento dos pares armazenados definido a partir de uma calibração local (exata ou 20\% abaixo)\\
+\ACED{}, dispositivo calibrado & modelo completo do dispositivo conhecido a partir de calibração local (exato ou com cada termo 20\% abaixo)\\
+\ACED{} + LCB ($z$) & factível apenas se a cota inferior de Wilson de $\hat P_{\rm ok}$ com $z$ erros padrão superar $1-\delta$\\
+\ACED{} + abstenção & quando nenhuma ação é factível, executa a ação mais promissora por seus anúncios e retém sua saída\\
+\ACED{} robusto & + LCB ($z=1$) + abstenção\\
+\ACED{} + cobertura de referenciais ($1/k$) & a cada $k$-ésima época, a primeira rodada usa, em sequência, o próximo erro não detectado\\
+\ACED{} + certificação 5\% & 5\% dos pares entregues (ou retidos) medidos em bases de Pauli aleatórias; margem = déficit médio com esquecimento + 1 e.p., limitada a $\min(0{,}05;\,(1-\Fs)/2)$; entrega bloqueada enquanto a margem exigida exceder o limite\\
+\ACED{}-deploy (pré-especificado) & + LCB ($z=1$) + abstenção + cobertura ($1/5$) + certificação no modo detectar-e-corrigir (margem aplicada quando o déficit excede 2 e.p.; bloqueio enquanto o déficit significativo exceder o limite)\\
+Tomografia $f$ (+ anúncios) & mesmos filtro e planejador alimentados pelos correlatores $ZZ$, $XX$, $YY$ de uma fração $f$ de pares sacrificados (e pelos anúncios produtivos); ``2\%'' corresponde a 6 de 256 pares, ``10\%'' a 27 de 256\\
+Sondas (bayesianas) & mesmos filtro e planejador alimentados por sondas sacrificadas de uma rodada em três referenciais\\
+Inversão de sondas \emph{plug-in} & sondas sacrificadas invertidas em forma fechada sobre uma janela deslizante (o estimador do Disti-Mator); plano para a estimativa pontual\\
+Distimação na banda & primeiro referencial alternado entre os três erros não detectados; inversão em janela deslizante dos anúncios de primeira rodada; plano para a estimativa pontual\\
+Regra de profundidade & tomografia em 6 de 256 pares (esquecimento 0,97), taxas de Pauli corrigidas para a leitura invertidas em pesos de Bell; esquema DEJMPS mais raso com fidelidade prevista $\ge\Fs+0{,}02$\\
+Regra de profundidade, todos os referenciais (exploratória) & mesma estimativa; ação de maior rendimento entre todas as 259 cuja fidelidade prevista seja $\ge\Fs+$ margem (margem ajustada nas sementes de desenvolvimento)\\
+Oráculo & conhece $q_t$ e o dispositivo nominal; ação de maior rendimento que atinge $\Fs$, senão a ação de maior fidelidade (nunca se abstém)\\
+Oráculo (dispositivo verdadeiro) & como o oráculo, com o modelo verdadeiro do dispositivo\\
+DEJMPS $R$, bruto ($R=0$) & esquema fixo de $R$ rodadas; entrega bruta\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+

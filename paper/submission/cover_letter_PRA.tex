@@ -1,0 +1,28 @@
+\documentclass[10pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\signature{Alexandre O. S. Santos\\Latin America Quantum Computing Center (LAQCC) and\\Quantum Industrial Innovation (QuIIN), SENAI CIMATEC, Salvador, Bahia, Brazil\\alexandreoliversan1@gmail.com\\alexandre.ssantos@fbter.org.br}
+\address{}
+\date{\today}
+\begin{document}
+\begin{letter}{The Editors\\Physical Review A}
+\opening{Dear Editors,}
+
+I submit the manuscript \emph{``What heralds can and cannot tell: closed-loop entanglement distillation on drifting links''} for consideration as a Regular Article in Physical Review A, in the section on quantum information.
+
+Recurrence entanglement distillation produces classical heralds as a by-product, and several recent proposals reuse such syndromes to estimate the state of a link. The manuscript asks what these heralds can identify about a link whose Pauli noise drifts, and when closing a control loop on them actually pays off. Its main findings are:
+\begin{itemize}
+\item For Bell-diagonal pairs and any state-independent Pauli device noise, the herald of a round measures a single linear functional of the Bell populations through one device constant per frame. This makes precise what heralds cannot tell: coherent from irreversible errors, link from device noise, and noise on the kept pair.
+\item A controller that filters the heralds and plans under a chance constraint beats the best fixed distillation schedule chosen in hindsight where the right frame or depth drifts, and loses where one depth fits every epoch, including a narrowband memory platform with good compensation. A hybrid that sacrifices a few percent of the pairs for tomography performs like the herald-only controller; the decisive ingredient is the chance constraint, not the data source.
+\item A deployable configuration, frozen in a written analysis plan before the confirmatory runs, kept its risk budget on fresh seeds; its failure modes under device bias, unseen noise and correlated pairs are reported in full, together with discrete-event simulations and a four-qubit test of the herald curve on an IBM processor.
+\end{itemize}
+The paper reports negative and conditional results as prominently as positive ones, which I believe makes it useful to groups designing link-layer control for quantum networks.
+
+The work is based on simulations and one hardware experiment; its limitations are stated in the text. The analysis plan was kept in the project repository with code hashes but was not deposited in a public registry beforehand, and the manuscript calls it pre-specified for that reason. All code and data needed to reproduce every figure, table and number will be made available at the location given in the manuscript. An AI assistant was used for code, literature search, analysis and drafting, as disclosed in the manuscript; the author checked all content and takes full responsibility for it.
+
+The manuscript has not been published and is not under consideration elsewhere. It will be posted on the arXiv. There are no competing interests.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

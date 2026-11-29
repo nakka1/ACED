@@ -1,0 +1,51 @@
+[main] 20/480  96s
+[main] 40/480  203s
+[main] 60/480  316s
+[main] 80/480  423s
+[main] 100/480  531s
+[main] 120/480  647s
+[main] 140/480  755s
+[main] 160/480  867s
+[main] 180/480  1005s
+[main] 200/480  1175s
+[main] 220/480  1321s
+[main] 240/480  1498s
+[main] 260/480  1509s
+[main] 280/480  1518s
+[main] 300/480  1528s
+[main] 320/480  1539s
+[main] 340/480  1548s
+[main] 360/480  1558s
+[main] 380/480  1568s
+[main] 400/480  1577s
+[main] 420/480  1586s
+[main] 440/480  1597s
+[main] 460/480  1608s
+[main] 480/480  1619s
+[main] done in 1619s
+[main_extra] 20/40  215s
+[main_extra] 40/40  350s
+[main_extra] done in 350s
+[budget] 20/192  101s
+[budget] 40/192  203s
+[budget] 60/192  305s
+[budget] 80/192  404s
+[budget] 100/192  506s
+[budget] 120/192  608s
+[budget] 140/192  727s
+[budget] 160/192  765s
+[budget] 180/192  787s
+[budget] 192/192  800s
+[budget] done in 800s
+[target] 20/120  64s
+[target] 40/120  131s
+[target] 60/120  199s
+[target] 80/120  249s
+[target] 100/120  263s
+[target] 120/120  277s
+[target] done in 277s
+[mismatch] 20/80  116s
+[mismatch] 40/80  235s
+[mismatch] 60/80  354s
+[mismatch] 80/80  395s
+[mismatch] done in 395s

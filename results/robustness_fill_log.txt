@@ -1,0 +1,5 @@
+[robust] 40/180 461s
+[robust] 80/180 923s
+[robust] 120/180 1365s
+[robust] 160/180 1383s
+[robust] 180/180 1389s

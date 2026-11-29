@@ -1,0 +1,10 @@
+[seq-v2 C/A] 9/36
+[seq-v2 C/A] 18/36
+[seq-v2 C/A] 27/36
+[seq-v2 C/A] 36/36
+[seq-v2 C/B] 9/54
+[seq-v2 C/B] 18/54
+[seq-v2 C/B] 27/54
+[seq-v2 C/B] 36/54
+[seq-v2 C/B] 45/54
+[seq-v2 C/B] 54/54

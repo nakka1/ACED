@@ -1,0 +1,323 @@
+{
+ "open_loop": {
+  "coherent": {
+   "dF": 2.220446049250313e-15,
+   "dp": 3.885780586188048e-15,
+   "n": 300
+  },
+  "damping": {
+   "0.01": {
+    "dF": 0.004060327869034874,
+    "dF_median": 0.00015432932914216657,
+    "dp": 0.0043914529139045255,
+    "dF_twirled_inputs": 0.00030706721511686297,
+    "n": 200
+   },
+   "0.03": {
+    "dF": 0.010732548051244906,
+    "dF_median": 0.0009769179574098397,
+    "dp": 0.010317379969705609,
+    "dF_twirled_inputs": 0.002622108643104304,
+    "n": 200
+   },
+   "0.1": {
+    "dF": 0.021541692906601018,
+    "dF_median": 0.013444294498852205,
+    "dp": 0.01713553006937918,
+    "dF_twirled_inputs": 0.02340973521454337,
+    "n": 200
+   }
+  }
+ },
+ "closed_loop_gamma": 0.03,
+ "closed_loop": [
+  {
+   "scenario": "jumps",
+   "seed": 0,
+   "policy": "Oracle (Pauli model)",
+   "goodput": 0.05251953125,
+   "violation": 0.1,
+   "F_out": 0.9525288475829657
+  },
+  {
+   "scenario": "jumps",
+   "seed": 0,
+   "policy": "ACED",
+   "goodput": 0.04998046875,
+   "violation": 0.15,
+   "F_out": 0.9530343317921816
+  },
+  {
+   "scenario": "jumps",
+   "seed": 0,
+   "policy": "Tomography 10%",
+   "goodput": 0.03755859375,
+   "violation": 0.28,
+   "F_out": 0.9524021181822583
+  },
+  {
+   "scenario": "jumps",
+   "seed": 0,
+   "policy": "DEJMPS R=3",
+   "goodput": 0.0,
+   "violation": 1.0,
+   "F_out": 0.9262438166928098
+  },
+  {
+   "scenario": "jumps",
+   "seed": 0,
+   "policy": "Oracle + margin 0.005",
+   "goodput": 0.05865234375,
+   "violation": 0.0,
+   "F_out": 0.9540680415309225
+  },
+  {
+   "scenario": "jumps",
+   "seed": 0,
+   "policy": "ACED + margin 0.005",
+   "goodput": 0.05173828125,
+   "violation": 0.13,
+   "F_out": 0.9530336265564243
+  },
+  {
+   "scenario": "jumps",
+   "seed": 1,
+   "policy": "Oracle (Pauli model)",
+   "goodput": 0.05994140625,
+   "violation": 0.0,
+   "F_out": 0.952573119361472
+  },
+  {
+   "scenario": "jumps",
+   "seed": 1,
+   "policy": "ACED",
+   "goodput": 0.057109375,
+   "violation": 0.065,
+   "F_out": 0.9533671039457002
+  },
+  {
+   "scenario": "jumps",
+   "seed": 1,
+   "policy": "Tomography 10%",
+   "goodput": 0.0473828125,
+   "violation": 0.11,
+   "F_out": 0.9530482399559833
+  },
+  {
+   "scenario": "jumps",
+   "seed": 1,
+   "policy": "DEJMPS R=3",
+   "goodput": 0.0,
+   "violation": 1.0,
+   "F_out": 0.9125664917916834
+  },
+  {
+   "scenario": "jumps",
+   "seed": 1,
+   "policy": "Oracle + margin 0.005",
+   "goodput": 0.05875,
+   "violation": 0.0,
+   "F_out": 0.9540913245724988
+  },
+  {
+   "scenario": "jumps",
+   "seed": 1,
+   "policy": "ACED + margin 0.005",
+   "goodput": 0.05650390625,
+   "violation": 0.04,
+   "F_out": 0.9538175982862753
+  },
+  {
+   "scenario": "jumps",
+   "seed": 2,
+   "policy": "Oracle (Pauli model)",
+   "goodput": 0.051796875,
+   "violation": 0.115,
+   "F_out": 0.9537638366819314
+  },
+  {
+   "scenario": "jumps",
+   "seed": 2,
+   "policy": "ACED",
+   "goodput": 0.05833984375,
+   "violation": 0.035,
+   "F_out": 0.9543530648560179
+  },
+  {
+   "scenario": "jumps",
+   "seed": 2,
+   "policy": "Tomography 10%",
+   "goodput": 0.05193359375,
+   "violation": 0.01,
+   "F_out": 0.9551557377887095
+  },
+  {
+   "scenario": "jumps",
+   "seed": 2,
+   "policy": "DEJMPS R=3",
+   "goodput": 0.0,
+   "violation": 1.0,
+   "F_out": 0.9187657331703423
+  },
+  {
+   "scenario": "jumps",
+   "seed": 2,
+   "policy": "Oracle + margin 0.005",
+   "goodput": 0.058671875,
+   "violation": 0.0,
+   "F_out": 0.9549136956761595
+  },
+  {
+   "scenario": "jumps",
+   "seed": 2,
+   "policy": "ACED + margin 0.005",
+   "goodput": 0.05791015625,
+   "violation": 0.005,
+   "F_out": 0.9552394540126405
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 0,
+   "policy": "Oracle (Pauli model)",
+   "goodput": 0.1000390625,
+   "violation": 0.05,
+   "F_out": 0.9529925267338514
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 0,
+   "policy": "ACED",
+   "goodput": 0.0602734375,
+   "violation": 0.1,
+   "F_out": 0.9568980405119243
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 0,
+   "policy": "Tomography 10%",
+   "goodput": 0.04830078125,
+   "violation": 0.14,
+   "F_out": 0.9557731419197307
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 0,
+   "policy": "DEJMPS R=3",
+   "goodput": 0.0,
+   "violation": 1.0,
+   "F_out": 0.9341600627622592
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 0,
+   "policy": "Oracle + margin 0.005",
+   "goodput": 0.07228515625,
+   "violation": 0.02,
+   "F_out": 0.956720486146503
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 0,
+   "policy": "ACED + margin 0.005",
+   "goodput": 0.06115234375,
+   "violation": 0.04,
+   "F_out": 0.9588438191983919
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 1,
+   "policy": "Oracle (Pauli model)",
+   "goodput": 0.09328125,
+   "violation": 0.075,
+   "F_out": 0.9525818351944335
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 1,
+   "policy": "ACED",
+   "goodput": 0.060859375,
+   "violation": 0.06,
+   "F_out": 0.9573770186481128
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 1,
+   "policy": "Tomography 10%",
+   "goodput": 0.0476953125,
+   "violation": 0.185,
+   "F_out": 0.955779730195612
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 1,
+   "policy": "DEJMPS R=3",
+   "goodput": 0.0,
+   "violation": 1.0,
+   "F_out": 0.928159335672544
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 1,
+   "policy": "Oracle + margin 0.005",
+   "goodput": 0.0715234375,
+   "violation": 0.035,
+   "F_out": 0.9563564783125742
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 1,
+   "policy": "ACED + margin 0.005",
+   "goodput": 0.061015625,
+   "violation": 0.045,
+   "F_out": 0.957985499162171
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 2,
+   "policy": "Oracle (Pauli model)",
+   "goodput": 0.041953125,
+   "violation": 0.3,
+   "F_out": 0.950393977209907
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 2,
+   "policy": "ACED",
+   "goodput": 0.04068359375,
+   "violation": 0.315,
+   "F_out": 0.9509976840176555
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 2,
+   "policy": "Tomography 10%",
+   "goodput": 0.0331640625,
+   "violation": 0.365,
+   "F_out": 0.9502779260547236
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 2,
+   "policy": "DEJMPS R=3",
+   "goodput": 0.0,
+   "violation": 1.0,
+   "F_out": 0.9236811584022113
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 2,
+   "policy": "Oracle + margin 0.005",
+   "goodput": 0.0465234375,
+   "violation": 0.2,
+   "F_out": 0.9522911003516509
+  },
+  {
+   "scenario": "fast_drift",
+   "seed": 2,
+   "policy": "ACED + margin 0.005",
+   "goodput": 0.0387890625,
+   "violation": 0.33,
+   "F_out": 0.9490073137192627
+  }
+ ]
+}

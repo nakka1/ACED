@@ -1,0 +1,15 @@
+[robust] 40/288 280s
+[robust] 80/288 548s
+[robust] 120/288 836s
+[robust] 160/288 1118s
+[robust] 200/288 1395s
+[robust] 240/288 1658s
+[robust] 280/288 1921s
+[robust] 288/288 1973s
+[robust] 40/96 274s
+[robust] 80/96 579s
+[robust] 96/96 690s
+[robust] 40/156 271s
+[robust] 80/156 553s
+[robust] 120/156 830s
+[robust] 156/156 932s

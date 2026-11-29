@@ -1,0 +1,10 @@
+N= 96 fixed device           goodput/oracle=0.675 viol=0.047 mean P(ok)=0.953 empirical=0.953 brier=0.0453
+N= 96 joint (device-aware)   goodput/oracle=0.634 viol=0.041 mean P(ok)=0.936 empirical=0.959 brier=0.0439
+N= 96 fixed, tempered 0.5    goodput/oracle=0.695 viol=0.054 mean P(ok)=0.950 empirical=0.946 brier=0.0509
+N= 96 joint, tempered 0.5    goodput/oracle=0.567 viol=0.034 mean P(ok)=0.940 empirical=0.966 brier=0.0360
+N= 96 Oracle                 goodput/oracle=1.000 viol=0.000 mean P(ok)=1.000 empirical=1.000 brier=0.0000
+N=256 fixed device           goodput/oracle=0.755 viol=0.039 mean P(ok)=0.959 empirical=0.961 brier=0.0383
+N=256 joint (device-aware)   goodput/oracle=0.687 viol=0.033 mean P(ok)=0.951 empirical=0.967 brier=0.0333
+N=256 fixed, tempered 0.5    goodput/oracle=0.754 viol=0.045 mean P(ok)=0.958 empirical=0.955 brier=0.0428
+N=256 joint, tempered 0.5    goodput/oracle=0.655 viol=0.061 mean P(ok)=0.950 empirical=0.939 brier=0.0586
+N=256 Oracle                 goodput/oracle=1.000 viol=0.000 mean P(ok)=1.000 empirical=1.000 brier=0.0000

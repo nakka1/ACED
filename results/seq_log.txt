@@ -1,0 +1,26 @@
+sem envelhecimento ['U=Y', 'U=Z'] F meas 0.9496 model 0.9496 / 0.9496
+sem envelhecimento ['U=X', 'U=Z'] F meas 0.9612 model 0.9612 / 0.9612
+sem envelhecimento ['U=Z', 'U=X'] F meas 0.9527 model 0.9527 / 0.9527
+sem envelhecimento ['U=Y', 'U=Z', 'U=Y'] F meas 0.9717 model 0.9717 / 0.9717
+envelhecimento forte ['U=Y', 'U=Z'] F meas 0.9023 model 0.9496 / 0.9019
+envelhecimento forte ['U=X', 'U=Z'] F meas 0.9121 model 0.9612 / 0.9115
+envelhecimento forte ['U=Z', 'U=X'] F meas 0.9285 model 0.9527 / 0.9284
+envelhecimento forte ['U=Y', 'U=Z', 'U=Y'] F meas 0.9333 model 0.9717 / 0.9326
+[closed] 9/162 360s
+[closed] 18/162 611s
+[closed] 27/162 828s
+[closed] 36/162 1048s
+[closed] 45/162 1286s
+[closed] 54/162 1506s
+[closed] 63/162 1725s
+[closed] 72/162 1948s
+[closed] 81/162 2167s
+[closed] 90/162 2388s
+[closed] 99/162 2608s
+[closed] 108/162 2825s
+[closed] 117/162 3044s
+[closed] 126/162 3266s
+[closed] 135/162 3490s
+[closed] 144/162 3709s
+[closed] 153/162 3924s
+[closed] 162/162 4142s

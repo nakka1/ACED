@@ -1,0 +1,8 @@
+[damping] 50/384
+[damping] 100/384
+[damping] 150/384
+[damping] 200/384
+[damping] 250/384
+[damping] 300/384
+[damping] 350/384
+[damping] 384/384

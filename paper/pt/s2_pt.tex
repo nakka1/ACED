@@ -1,0 +1,196 @@
+\section{Protocolo do benchmark}\label{sec:protocol}
+
+\paragraph{Delineamento.}
+Cada execução simula $T=400$ épocas de $N=256$ pares brutos em um dos cinco cenários de enlace, com operações locais NISQ, $\Fs=0{,}95$ e $\delta=0{,}1$.
+O delineamento é pareado. Para uma dada semente, todas as políticas veem a mesma trajetória do enlace $q_{1..T}$ e partem da mesma semente aleatória; os sorteios dos anúncios (\emph{heralds}) divergem entre as políticas porque elas executam protocolos diferentes.
+Usamos \nmMainSeeds\ sementes por cenário.
+A unidade de análise é uma execução (cenário, semente), e agrupamos os quatro cenários com deriva, o que dá \nmMainUnits\ unidades.
+Como a vazão útil varia fortemente entre os cenários, relatamos a vazão útil de cada política relativa ao oráculo na mesma unidade. O oráculo é míope, não um limite superior, e uma política pode ocasionalmente superá-lo; por isso relatamos também a vazão útil absoluta, em pares que atingem o alvo por 100 pares brutos.
+A vazão útil e a taxa de violação de uma execução são médias sobre suas 400 épocas, de modo que a autocorrelação entre épocas afeta apenas a precisão de cada unidade, não a independência das unidades.
+Os intervalos de confiança são intervalos bootstrap de percentil de 95\% sobre as unidades; um bootstrap estratificado por cenário dá intervalos mais estreitos (para o \ACED{}, \nmAcedRatioStratCI\ em vez de \nmAcedRatioCI), e relatamos os não estratificados.
+Para cada linha de base, relatamos um teste exato bilateral de postos sinalizados de Wilcoxon contra o \ACED{} sobre as razões pareadas. Os valores de $p$ relatados são ajustados por Holm dentro de cada tabela, que forma sua própria família: as \nmNumComparisons\ comparações da \cref{tab:main} e as linhas da \cref{tab:variants}. Informamos também o número de unidades em que a linha de base supera o \ACED{}. Nenhuma correção é aplicada entre tabelas, de modo que esses valores de $p$ são descritivos; os únicos testes com controle da taxa de erro por família em todo o artigo são os pré-especificados da \cref{M-sec:confirm}. Com 48 unidades, uma linha de base que perde em todas as unidades já atinge o menor valor de $p$ possível, de modo que, para a maioria das comparações, a diferença pareada com seu intervalo de confiança e o número de vitórias são os tamanhos de efeito informativos.
+Os hiperparâmetros do \ACED{} ($\delta$, partículas, amostras de planejamento, rejuvenescimento, prior do passo de deriva) foram fixados durante o desenvolvimento nas sementes 0--11 desses cenários. A \Cref{sec:target} reavalia os principais controladores em doze sementes novas por cenário que nunca foram usadas para desenvolver o \ACED{}.
+Como as unidades provêm de quatro famílias de dinâmica de deriva, esses intervalos quantificam a variação entre sementes dentro dessas famílias; eles não estabelecem generalização para outras dinâmicas, que a \cref{sec:robust} investiga separadamente.
+
+\paragraph{Linhas de base.}
+\begin{itemize}
+\item \emph{Oráculo} conhece $q_t$ exatamente. Entre as mesmas 259 ações, escolhe a ação de maior rendimento com $F_a(q_t)\ge\Fs$, ou a ação de maior fidelidade se nenhuma atingir $\Fs$.
+\item \emph{Oráculo, apenas referenciais DEJMPS} também conhece $q_t$, mas escolhe apenas a profundidade do esquema DEJMPS $(D,I,D)$ truncado em $R\le3$. Ele idealiza a adaptação da profundidade com um protocolo fixo, um ingrediente do controlador da Ref.~\cite{apc2026}.
+\item \emph{Tomografia} sacrifica uma fração dos pares para medir os correlatores $ZZ$, $XX$ e $YY$ e os fornece ao mesmo filtro e planejador do \ACED{}.
+\item \emph{Rodadas de sondagem} sacrificam pares em destilações dedicadas de uma rodada em três referenciais com erros não detectados distintos e descartam suas saídas. Trata-se de testar-e-depois-destilar com testes do tipo destilação. Novamente, são usados o mesmo filtro e o mesmo planejador.
+\item \emph{Inversão de sondas, plug-in} usa as mesmas sondas sacrificadas. Ela as inverte sobre uma janela deslizante de $W$ épocas com o estimador em forma fechada do Disti-Mator~\cite{distimator2025}; diferentemente do Disti-Mator, que mede apenas os pares-alvo e mantém os pares-fonte, ela descarta as saídas das sondas: interpola a \cref{M-eq:herald}, recorta e renormaliza. Em seguida, planeja para a estimativa pontual resultante. Usamos $W=20$ com 10\% de sondas e $W=50$ com 20\%. Até que os três referenciais tenham sido observados, ela executa DEJMPS com $R=3$.
+\item \emph{Distimação em banda} não sacrifica nada. O referencial da primeira rodada do protocolo produtivo percorre ciclicamente os três erros não detectados de uma época para outra. O estado é estimado a partir desses anúncios da primeira rodada pela mesma inversão em janela deslizante, que é a variante adaptativa sugerida na Ref.~\cite{distimation2026}, com $W=21$ ou $60$ épocas. As rodadas restantes são então planejadas para a estimativa pontual.
+\item \emph{\ACED{}, primeiro referencial em ciclo} usa o filtro e o planejador do \ACED{}, mas é restrito ao mesmo esquema do primeiro referencial. Ele mede o custo de deixar a estimação ditar o protocolo.
+\item \emph{Tomografia + anúncios} sacrifica 10\% dos pares para os correlatores e também fornece os anúncios produtivos ao filtro. É a linha de base justa que paga pela informação em pares (\cref{tab:variants}).
+\item \emph{Amostragem de Thompson}~\cite{russo2018tutorial} e um \emph{filtro de Kalman estendido} com o planejador com restrição probabilística substituem, respectivamente, a regra de decisão do \ACED{} e seu filtro (\cref{sec:rules}).
+\item \emph{Calibração estática} conhece $q_1$ exatamente e congela a ação do oráculo resultante.
+\item \emph{DEJMPS} executa uma profundidade fixa, $R=2$ ou $R=3$.
+\end{itemize}
+Os controladores simples de tomografia e de rodadas de sondagem não usam os anúncios de suas próprias rodadas produtivas. Eles isolam a fonte de dados; o híbrido com anúncios é o competidor prático.
+As frações sacrificadas são arredondadas para conjuntos de medição completos (múltiplos de três pares para a tomografia, de seis para as sondas).
+As variantes do \ACED{} isolam a liberdade de referencial, a restrição probabilística e o passo de deriva autoajustável.
+
+\section{Benchmark do caso de estresse: resultados adicionais}\label{sec:mainres}
+\begin{table*}[t]
+\caption{\label{tab:main}Benchmark sintético, quatro cenários com deriva agrupados (\nmMainUnits\ unidades pareadas). Colunas: porcentagem de pares brutos sacrificados para a estimação; vazão útil absoluta em pares que atingem o alvo por 100 pares brutos; vazão útil relativa ao oráculo, com IC bootstrap de 95\%; porcentagem de épocas que entregaram pares abaixo de $\Fs$, com IC bootstrap de 95\%; valor de $p$ do teste exato bilateral de Wilcoxon contra o \ACED{} sobre as razões pareadas, ajustado por Holm sobre todas as linhas, com o número de unidades em que a política supera o \ACED{} entre parênteses. O nível de risco é $\delta=10\%$.}
+\begin{ruledtabular}
+\begin{tabular}{rlrrccl}
+\# & Política & sacr.\,\% & vazão útil & vazão útil/oráculo & viol.\,\% & $p_{\rm Holm}$ (vitórias)\\
+\colrule
+\input{table_main.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig_main.pdf}
+\caption{\label{fig:main}Benchmark sintético.
+(a)~Vazão útil relativa ao oráculo por cenário com deriva, média sobre as sementes com IC bootstrap de 95\%.
+(b)~Vazão útil em função da taxa de violação para todas as políticas, exceto o oráculo; os números referem-se às linhas da \cref{tab:main}. Marcadores cheios: \ACED{} e sua variante ciente do dispositivo. A linha tracejada é o nível de risco $\delta$.
+(c)~Fidelidade entregue no cenário de saltos para uma semente, para o oráculo (preto) e o \ACED{} (vermelho), com a profundidade escolhida pelo \ACED{} (cinza, eixo direito). A maioria das violações ocorre logo após um salto, enquanto o filtro se atualiza. Fora isso, o \ACED{} opera com uma pequena margem acima de $\Fs$.}
+\end{figure*}
+
+A \Cref{tab:main} e a \cref{fig:main} resumem o benchmark.
+O \ACED{} entrega \nmAcedRatio\ da vazão útil do oráculo (IC \nmAcedRatioCI) com uma taxa de violação de \nmAcedViol, bem dentro do orçamento de risco $\delta=10\%$. Por cenário, a taxa de violação varia de \nmAcedViolScenMin\ a \nmAcedViolScenMax, e a pior execução individual atinge \nmAcedViolMaxRun, no cenário de saltos.
+A melhor linha de base que paga por sua informação em pares é a tomografia em 10\% dos pares, com o mesmo filtro e planejador. Ela atinge \nmTomoRatio, e o \ACED{} fica à frente em todas as \nmMainUnits\ unidades ($p=\nmTomoP$).
+Acima de 10\%, sacrificar mais pares não ajuda: a tomografia com 5\%, 10\% e 20\% dos pares dá \nmTomoFiveRatio, \nmTomoRatio\ e \nmTomoTwentyRatio. Pares adicionais aprimoram a estimativa, mas deixam de compensar seu próprio custo.
+Rodadas de sondagem sacrificadas usadas pelo mesmo controlador bayesiano têm desempenho semelhante, \nmProbeRatio.
+Essas linhas de base ignoram deliberadamente os anúncios de suas próprias rodadas produtivas. Um híbrido prático que usa ambos, tomografia em 10\% dos pares mais os anúncios produtivos, atinge \nmVarTomoHRatio. O \ACED{} permanece à frente por \nmVarTomoHDiffAbs\ pontos percentuais (IC de 95\% \nmVarTomoHDiffAbsCI; o híbrido vence em \nmVarTomoHWins\ de \nmMainUnits\ unidades; \cref{tab:variants}), o que corresponde aproximadamente ao valor dos pares sacrificados.
+Inversamente, recalibrar o \ACED{} com uma rajada de tomografia de 10\% a cada 20 épocas deixa sua vazão útil inalterada (\nmVarPerTomoRatio). A \Cref{sec:target} mostra que um híbrido que sacrifica apenas alguns pares por época iguala o \ACED{}.
+
+Os controladores plug-in mostram que a incerteza deve ser propagada para a decisão. Os mesmos dados de sondagem invertidos em uma estimativa pontual violam o alvo em \nmDistiViol\ das épocas (\nmDistiTwoViol\ com 20\% de sondas e $W=50$). Sua vazão útil também cai para \nmDistiRatio, porque cada época com violação conta como zero.
+
+\paragraph{Distimação em banda.}
+A distimação em banda não sacrifica nada e é a alternativa existente mais próxima do \ACED{}. Ela atinge \nmInbandShortRatio\ do oráculo com uma janela de 21 épocas e \nmInbandLongRatio\ com 60 épocas, mais do que a tomografia. Ela viola o alvo em \nmInbandShortViol\ e \nmInbandLongViol\ das épocas, respectivamente, porque planeja para uma estimativa pontual que se atrasa em relação à deriva.
+Dois passos a separam do \ACED{}.
+Substituir a inversão em janela deslizante e a decisão plug-in pelo filtro e pela restrição probabilística do \ACED{}, mantendo o primeiro referencial em ciclo, dá \nmAcedCycledRatio\ com \nmAcedCycledViol\ de violações.
+Liberar o primeiro referencial, de modo que o protocolo sirva aos pares entregues em vez de à estimativa, acrescenta o ganho restante até \nmAcedRatio\ ($p=\nmAcedCycledP$; o \ACED{} fica à frente em todas, exceto \nmAcedCycledWins, das \nmMainUnits\ unidades).
+O esquema em ciclo estima melhor o estado: a distância de traço média é \nmAcedCycledEstErr, contra \nmAcedEstErr\ para o \ACED{}. O planejador, no entanto, não precisa do estado completo, apenas da probabilidade de que a ação escolhida atinja o alvo. A \Cref{sec:budget} testa diretamente o quanto importam as direções negligenciadas.
+Os esquemas em malha aberta falham na direção oposta. O DEJMPS com $R=2$ tem uma respeitável \nmDejTwoRatio, mas viola \nmDejTwoViol; $R=3$ é seguro (\nmDejThreeViol), mas entrega apenas \nmDejThreeRatio.
+Um controlador calibrado uma única vez no estado inicial verdadeiro perde sua validade à medida que o enlace deriva (\nmStaticViol\ de violações).
+No enlace estático, o \ACED{} atinge \nmAcedStaticRatio\ do oráculo.
+
+\paragraph{Referenciais versus conhecimento.}
+Duas comparações separam o valor da escolha de referencial do valor de conhecer o estado.
+Com conhecimento perfeito, mas apenas referenciais DEJMPS, o oráculo cai para \nmOrcDejRatio. Essa vazão útil é ligeiramente maior do que a que o \ACED{} atinge sem conhecimento ($p=\nmOrcDejP$, não significativo).
+Sob incerteza, restringir o \ACED{} a referenciais DEJMPS reduz sua vazão útil de \nmAcedRatio\ para \nmAblDRatio\ ($p=\nmAblDP$). A mesma restrição reduz a tomografia de \nmTomoRatio\ para \nmTomoDRatio.
+Em termos relativos, a restrição custa \nmFrameLossOrc, \nmFrameLossAced\ e \nmFrameLossTomo\ da vazão útil para o oráculo, o \ACED{} e a tomografia, de modo que a escolha de referencial e o conhecimento do estado se combinam de forma aproximadamente multiplicativa.
+A maior parte do valor da escolha de referencial está na escolha do erro não detectado de cada rodada. Para o oráculo, todo conjunto fixo de três referenciais com erros não detectados distintos retém \nmFramesThreeMin--\nmFramesThreeMax\ da vazão útil com seis referenciais nos enlaces que derivam, contra \nmFramesThreeDejmps\ para o esquema DEJMPS. (Estas são razões de vazão útil agrupada a cada quarta época de todas as execuções com deriva; o valor \nmOrcDejRatio\ da \cref{tab:main} é a média das razões por unidade.) A escolha do parceiro do \cref{lem:partner} acrescenta, portanto, apenas 1 a 2 por cento aqui.
+
+\paragraph{Ablações.}
+Substituir a restrição probabilística pela maximização da vazão útil esperada (neutra ao risco) eleva a taxa de violação para \nmAblNViol\ e reduz a vazão útil para \nmAblNRatio.
+Com um passo de deriva fixo em vez do autoajustável, a vazão útil não é significativamente diferente (\nmAblSRatio, $p=\nmAblSP$), e as violações são ligeiramente mais frequentes (\nmAblSViol). Mantemos o autoajuste porque ele elimina um hiperparâmetro que, de outro modo, teria de corresponder à deriva desconhecida.
+O filtro ciente do dispositivo, que marginaliza uma incerteza de $2{,}5\times$ em $p_2$ e $p_m$, custa cerca de quatro pontos percentuais de vazão útil nos enlaces que derivam (\nmAcedjRatio) com uma taxa de violação inalterada. No enlace estático, custa mais (\nmAcedjStaticRatio\ contra \nmAcedStaticRatio). Como o modelo de dispositivo do benchmark sintético é exato, esse é o preço da incerteza adicional sem o seu benefício.
+
+\section{Compensação versus destilação}\label{sec:comp}
+
+\begin{table*}[t]
+\caption{\label{tab:comp}Compensação por unitária local antes da destilação. Uma fração $\kappa$ do erro do enlace é uma rotação coerente em torno do eixo do cenário; o restante é desfasamento por PMD em torno de um eixo que deriva independentemente, com a mesma estatística. $\kappa=1$ reproduz exatamente as populações da \cref{tab:main}; $\kappa=0$ é um enlace com PMD do tipo suposto em todas as demais seções, em uma trajetória de eixo independente. Compensação: nenhuma; ideal (correção de Kabsch a partir do canal verdadeiro, \cref{M-prop:comp}); estimada a partir de tomografia com nove configurações em 5\% ou 10\% dos pares. Entradas: vazão útil absoluta em pares que atingem o alvo por 100 pares brutos, contando os pares usados para a compensação, e taxa de violação em \% (em negrito acima de $\delta=10\%$). Quatro cenários com deriva, 12 sementes cada (\nrCompUnits\ unidades pareadas).}
+\begin{ruledtabular}
+\begin{tabular}{llcccccc}
+ & & \multicolumn{2}{c}{$\kappa=1$ (coerente)} & \multicolumn{2}{c}{$\kappa=0{,}5$} & \multicolumn{2}{c}{$\kappa=0$ (PMD)}\\
+Compensação & Destilação & vazão útil & viol.\,\% & vazão útil & viol.\,\% & vazão útil & viol.\,\%\\
+\colrule
+\input{table_comp.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+As populações do nosso enlace têm duas leituras físicas (\cref{M-prop:comp}): uma rotação coerente, que uma unitária local remove, e o desfasamento por PMD, que nenhuma unitária melhora. A \Cref{tab:comp} interpola entre elas. Uma fração $\kappa$ do erro é uma rotação em torno do eixo do cenário e $1-\kappa$ é desfasamento por PMD em torno de um eixo que deriva independentemente, com o mesmo erro total. Antes da destilação, todo par da época é corrigido por uma unitária local, seja idealmente, a partir do canal verdadeiro, seja a partir de tomografia com nove configurações em 5\% ou 10\% dos pares com esquecimento exponencial. O fator de esquecimento, 0,95, foi escolhido na grade \{\nrCompForgetGrid\} com o destilador oráculo em quatro sementes de ajuste (100--103, deriva rápida e saltos).
+
+Para um enlace coerente ($\kappa=1$), a compensação domina. Com compensação ideal, os pares brutos têm $F=\nrCompKOneIdealFraw$ e atingem o alvo sem nenhuma destilação, de modo que todo par é entregue. A compensação estimada se atrasa em relação à deriva: os pares corrigidos têm $F=\nrCompKOneTomoTenFraw$ em média, a entrega bruta então viola o alvo em \nrCompKOneTomoTenRawV\ das épocas, e a destilação é necessária para o resíduo. A compensação com tomografia de 10\% seguida do \ACED{} eleva a vazão útil do \ACED{} de \nrCompKOneNoneAcedG\ para \nrCompKOneTomoTenAcedG\ pares por 100 (ganho pareado \nrCompKOneTomoTenGainAced, IC \nrCompKOneTomoTenGainAcedCI; \nrCompKOneTomoTenGainAcedWins\ de \nrCompUnits\ unidades). Para tais enlaces, a arquitetura correta é a compensação primeiro e a destilação do resíduo.
+Para a leitura por PMD ($\kappa=0$), a compensação ideal não muda nada (\nrCompKZeroIdealAcedG\ contra \nrCompKZeroNoneAcedG), e a compensação estimada custa pares e aplica correções ruidosas (\nrCompKZeroTomoTenAcedG; variação pareada \nrCompKZeroTomoTenGainAced, IC \nrCompKZeroTomoTenGainAcedCI). Um enlace misto ($\kappa=0{,}5$) fica no meio: a compensação ideal eleva o \ACED{} de \nrCompKHalfNoneAcedG\ para \nrCompKHalfIdealAcedG, e a compensação estimada, para \nrCompKHalfTomoTenAcedG.
+Em todas as combinações, o \ACED{} mantém sua taxa de violação abaixo de $\delta$. O DEJMPS fixo com $R=2$ e a entrega bruta permanecem dentro do orçamento apenas quando a compensação removeu a maior parte do erro.
+Em um ponto de operação fixo, os anúncios veem apenas as populações (\cref{M-prop:cov}); compensar somente a partir deles exigiria rotações de teste deliberadas. O caminho direto, usado aqui, é uma pequena amostra tomográfica em configurações de Pauli mistas, após a qual o controle da destilação pode operar com base nos anúncios. Todos os demais resultados deste artigo referem-se à leitura por PMD (em torno do próprio eixo do cenário, com as populações da \cref{tab:main}), em que a compensação não pode ajudar e a destilação é necessária. Para um enlace com componente coerente, eles descrevem a malha que atua sobre o resíduo após a compensação.
+
+\section{Calibração da restrição probabilística}\label{sec:calib}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig_calib.pdf}
+\caption{\label{fig:calib}Calibração nos quatro cenários com deriva. (a)~Confiabilidade da probabilidade prevista pelo planejador, $\hat P_{\rm ok}$, de que a ação escolhida atinja $\Fs$, em função da frequência observada entre as épocas com entrega, para o \ACED{}, o \ACED{} com a regra conservadora da \cref{sec:rules} ($z=1{,}645$) e a tomografia. São mostradas apenas as ações factíveis ($\hat P_{\rm ok}\ge0{,}9$), em faixas com pelo menos 50 épocas; as barras de erro são intervalos bootstrap de 95\% sobre as execuções, que levam em conta a correlação entre épocas de uma mesma execução. (b)~Distribuição de $\hat P_{\rm ok}$ para as ações escolhidas. A massa abaixo de $1-\delta$ (tracejado) marca as épocas em que nenhuma ação era factível.}
+\end{figure}
+
+Uma restrição probabilística é tão boa quanto a posterior que a sustenta.
+Nos enlaces que derivam, a probabilidade de sucesso prevista média do \ACED{} para a ação escolhida é \nmCalibAcedPred, e a frequência observada é \nmCalibAcedEmp.
+A curva de confiabilidade [\cref{fig:calib}(a)] permanece a cerca de um ponto percentual da diagonal. Para ações com $0{,}9\le\hat P_{\rm ok}<0{,}99$, a previsão é \nmCalibAcedMidPred\ e a observação, \nmCalibAcedMidEmp.
+As ações de maior confiança ($\hat P_{\rm ok}\ge0{,}99$, \nmCalibAcedTopFrac\ das épocas) são ligeiramente superconfiantes: \nmCalibAcedTopPred\ previsto contra \nmCalibAcedTopEmp\ observado (IC bootstrap no nível das execuções \nmCalibAcedTopCI). Esse é o efeito de seleção do planejador por média amostral discutido na \cref{M-sec:aced}; a \cref{sec:rules} testa uma regra conservadora contra ele.
+Por cenário, as frequências previstas e observadas diferem em no máximo \nmCalibScenGapMax\ pontos percentuais (\nmCalibScenWorst).
+Nenhuma ação era factível em \nmCalibAcedInfeasible\ das épocas, contra \nmCalibTomoInfeasible\ para a tomografia e \nmCalibProbeInfeasible\ para as sondas [\cref{fig:calib}(b)]. Os anúncios de toda rodada produtiva mantêm a posterior suficientemente concentrada para que a restrição seja satisfeita quase sempre.
+
+\section{Factibilidade conservadora e abstenção}\label{sec:rules}
+
+\begin{table*}[t]
+\caption{\label{tab:variants}Refinamentos e híbridos nos quatro cenários com deriva (\nmMainUnits\ unidades pareadas), com IC bootstrap de 95\%. A amostragem de Thompson usa o filtro do \ACED{}; EKF é um filtro de Kalman estendido iterado com a verossimilhança e o planejador do \ACED{}. Abst.: fração de épocas em que a saída foi retida. Erro em $x$: erro absoluto médio de $x_u=F+e_u$ para a direção medida pela primeira rodada atual e para as duas outras direções ($10^{-3}$), excluindo as primeiras 50 épocas. $p$: teste bilateral de Wilcoxon da razão pareada de vazão útil contra o \ACED{}, ajustado por Holm sobre as linhas desta tabela, com o número de unidades em que a variante supera o \ACED{}.}
+\begin{ruledtabular}
+\footnotesize
+\begin{tabular}{lrcccccl}
+Controlador & sacr.\,\% & vazão útil/oráculo & viol.\,\% & abst.\,\% & erro em $x$, med./outras & $p_{\rm Holm}$ (vitórias)\\
+\colrule
+\input{table_variants.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+A restrição probabilística da \cref{eq:chance} compara uma estimativa de Monte Carlo a partir de $S=128$ amostras com $1-\delta$ e maximiza sobre 259 ações, de modo que favorece ações cujo $\hat P_{\rm ok}$ é superestimado (\cref{sec:calib}).
+Uma alternativa conservadora aceita uma ação somente se o limite inferior de Wilson sobre $\hat P_{\rm ok}$ com $z$ erros-padrão superar $1-\delta$ (\cref{tab:variants}).
+Com $z=1$, a taxa de violação cai de \nmVarBaseViol\ para \nmVarLcbOneViol\ (diferença pareada de \nmVarLcbOneViolDiff\ pontos percentuais, IC \nmVarLcbOneViolDiffCI), e a pior execução cai de \nmVarBaseViolMax\ para \nmVarLcbOneViolMax. A vazão útil varia em \nmVarLcbOneDiff\ pontos percentuais (IC \nmVarLcbOneDiffCI).
+Com $z=1{,}645$, a taxa de violação é \nmVarLcbTwoViol, a um custo de \nmVarLcbTwoDiffAbs\ pontos percentuais de vazão útil.
+Quadruplicar as amostras de planejamento para $S=512$ com $z=1$ dá um resultado semelhante (\nmVarLcbBigRatio, \nmVarLcbBigViol); suas diferenças em relação ao \ACED{} não são significativas.
+
+Quando nenhuma ação é factível, o planejador da \cref{M-sec:aced} ainda entrega a saída da ação mais promissora. Com \emph{abstenção}, ele executa essa ação por seus anúncios, mas retém a saída. Nos enlaces que derivam, isso ocorre em \nmVarAbstAbst\ das épocas. Nenhuma dessas épocas produziu uma violação, de modo que a abstenção custa \nmVarAbstDiffAbs\ pontos percentuais aqui e não evita nada. Cerca de um terço das abstenções ocorre na primeira época, sem informação. Seu valor está nos regimes em que o alvo está fora de alcance (\cref{sec:robust,sec:seq}).
+Chamamos a combinação da abstenção com o limite de $z=1$ de \emph{\ACED{} robusto}. Ele atinge \nmVarRobustRatio\ com \nmVarRobustViol\ de violações e é a variante levada aos testes de robustez.
+
+\paragraph{Por que não maximizar a vazão útil esperada?}
+Se a posterior fosse exata, a regra neutra ao risco, que maximiza a vazão útil esperada a posteriori $\E[Y_a\mathbb{I}(F_a\ge\Fs)]$, não poderia se sair pior por época do que a restrição probabilística; ela só poderia perder pela informação que suas escolhas geram. Em nosso benchmark, ela se sai pior (\nmAblNRatio\ com \nmAblNViol\ de violações, \cref{tab:main}). Suas previsões mostram por quê. A regra escolhe deliberadamente ações com baixa probabilidade de sucesso prevista: \nrCalibRnLowFrac\ de suas épocas com entrega têm $\hat P_{\rm ok}<0{,}5$ e \nrCalibRnMidFrac\ têm $0{,}5\le\hat P_{\rm ok}<0{,}9$. Ali a posterior é otimista, com taxas de sucesso previstas de \nrCalibRnLowPred\ e \nrCalibRnMidPred\ contra as observadas de \nrCalibRnLowObs\ e \nrCalibRnMidObs. A regra explora, assim, a parte da posterior que é menos calibrada, e a maximização sobre 259 ações seleciona exatamente as ações para as quais a posterior é mais otimista.
+O ruído de Monte Carlo não é a causa: com $S=512$ amostras de planejamento, a regra neutra ao risco se sai pior, e não melhor (\nmVarRnBigRatio, \nmVarRnBigViol\ de violações). Ela então fica presa na entrega bruta, que não produz anúncios: entrega pares brutos em \nrRawFracRnBig\ das épocas após as primeiras 50 (\ACED{}: \nrRawFracAced), sua profundidade média cai para \nrDepthRnBig, e seu erro de rastreamento dobra (\nrEstErrRnBig). Proibir a entrega bruta elimina o aprisionamento, mas não o otimismo (\nmVarRnDeepRatio, \nmVarRnDeepViol). A restrição probabilística faz, portanto, duas coisas: controla o risco e restringe as decisões a ações de $\hat P_{\rm ok}$ alto, em que a posterior é calibrada [\cref{fig:calib}(a)]. Nesse segundo sentido, ela é um regularizador.
+
+\paragraph{Outras regras de decisão e filtros.}
+A amostragem de Thompson~\cite{russo2018tutorial}, que executa a ação do oráculo para uma amostra da posterior, atinge \nmVarThompsonRatio\ com \nmVarThompsonViol\ de violações; sem uma restrição, ela herda o risco do estado amostrado.
+Um filtro de Kalman estendido iterado nas mesmas coordenadas, com a mesma verossimilhança, o mesmo planejador e um passo de deriva fixo de 0,05, atinge \nmVarEkfRatio\ com \nmVarEkfViol\ de violações, próximo ao filtro de partículas com o mesmo passo fixo (\nmVarFixStepRatio, \nmVarFixStepViol). Nesses cenários, a família do filtro importa muito menos do que a regra de decisão; as vantagens do filtro de partículas são o passo autoajustável e uma posterior não gaussiana após saltos, não a exatidão.
+Planejar com uma época de antecedência, a partir de dados atrasados em uma época, como em uma implementação em pipeline, dá \nmVarDelayRatio\ com \nmVarDelayViol\ de violações (diferença pareada de vazão útil \nmVarDelayDiffCI\ pontos percentuais), de modo que uma latência de controle de uma época custa pouco aqui.
+
+\section{Orçamento de pares e rastreamento}\label{sec:budget}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig_budget.pdf}
+\caption{\label{fig:budget}(a)~Vazão útil relativa ao oráculo em função do número de pares brutos por época, média sobre os cenários de deriva rápida, deriva lenta e diurno com 6 sementes cada (IC bootstrap de 95\%). (b)~Erro de rastreamento do \ACED{} (distância de traço entre a média a posteriori e o estado verdadeiro, vermelho) e a escala de Cram\'er--Rao a posteriori da \cref{eq:track} para uma coordenada $x_u$ (cinza), por cenário. A deriva diurna é determinística, de modo que, para ela, o limite de passeio aleatório é apenas indicativo.}
+\end{figure}
+
+Os anúncios não exigem pares sacrificados, de modo que sua vantagem deve ser maior quando os pares são escassos.
+A \Cref{fig:budget}(a) varia o número de pares brutos por época de 32 a 4096, com deriva por época fixa.
+Com $N=32$, o \ACED{} atinge \nmBudgetAcedNThirtyTwo\ da vazão útil do oráculo e a tomografia, \nmBudgetTomoNThirtyTwo. Com $N=4096$, os dois atingem \nmBudgetAcedNFourK\ e \nmBudgetTomoNFourK.
+A diferença diminui à medida que $N$ cresce, porque a estimativa da tomografia melhora enquanto seu custo adicional de 10\% permanece fixo. Ela não se fecha no intervalo testado.
+
+A \Cref{fig:budget}(b) compara o erro de rastreamento do \ACED{}, a distância de traço entre a média a posteriori e o estado verdadeiro, com a escala dada pela \cref{prop:track}.
+A comparação é qualitativa, por duas razões. O limite diz respeito a uma única coordenada $x_u$ e supõe que todos os $N/2$ anúncios da primeira rodada a medem, ao passo que a distância de traço abrange o estado completo, incluindo direções que os referenciais produtivos observam apenas indiretamente.
+O erro empírico diminui mais lentamente do que o limite, como $N^{-\omega}$ com $\omega$ entre \nmBudgetSlopeMin\ e \nmBudgetSlopeMax, e em $N=256$ fica \nmBudgetGapMin--\nmBudgetGapMax\ vezes acima dele.
+O excesso provém principalmente das direções que os referenciais escolhidos não medem. Quando o primeiro referencial é alternado em ciclo, de modo que as três direções são medidas, o expoente é \nrAlphaCycMin--\nrAlphaCycMax, próximo da inclinação do próprio limite no mesmo intervalo de $N$ (\nrAlphaBoundMin--\nrAlphaBoundMax, ligeiramente acima de $1/4$ porque $\sigma^2\ll V$ deixa de valer para $N$ grande); com cobertura a cada quinta época, ele é \nrAlphaCovFiveMin--\nrAlphaCovFiveMax. A representação por partículas e o descasamento entre o passeio aleatório na razão logarítmica do filtro e a dinâmica verdadeira (rotação do eixo sobre a esfera com um ângulo de Ornstein--Uhlenbeck) podem acrescentar um piso, mas nem três vezes mais partículas nem desligar o rejuvenescimento reduzem o erro nas execuções de sensibilidade da \cref{sec:sens}.
+A vazão útil, ainda assim, continua a crescer com $N$, porque o planejador precisa apenas da probabilidade de que uma ação atinja o alvo, e essa probabilidade é controlada pelas coordenadas que os referenciais escolhidos medem.
+
+\paragraph{Identificabilidade sob escolha adaptativa de referenciais.}
+Testamos essa explicação diretamente registrando, em cada época, o erro de $x_u=F+e_u$ para cada uma das três direções (\cref{tab:variants}).
+Para o \ACED{}, a direção medida pela primeira rodada atual tem um erro médio de \nmVarBaseXMeas, enquanto as duas outras direções têm \nmVarBaseXUnmeas, \nmVarBaseXRatio\ vezes maior. A escolha adaptativa de referenciais de fato deixa algumas direções submedidas.
+Uma cobertura de referenciais mínima reduz isso quase sem custo. Se a cada 20 épocas uma época começa com o próximo erro não detectado, em sequência, o erro das outras direções cai para \nmVarCovTwentyXUnmeas\ e a vazão útil permanece inalterada (\nmVarCovTwentyRatio). Uma cobertura a cada quinta época o reduz para \nmVarCovFiveXUnmeas, com \nmVarCovFiveRatio. Alternar em ciclo a cada época dá \nmVarCycXUnmeas, mas custa um sexto da vazão útil (\nmVarCycRatio).
+As direções negligenciadas, portanto, pouco importam para as decisões em nossos cenários. Uma regra de cobertura leve ainda é recomendável para a implantação, porque limita o quão defasadas as direções não medidas podem ficar após uma mudança que os referenciais produtivos não veem.
+
+\section{Sensibilidade}\label{sec:sens}
+
+\begin{table}[t]
+\caption{\label{tab:sens}Sensibilidade do \ACED{} a seus hiperparâmetros (deriva rápida e saltos; vazão útil relativa ao oráculo com IC de 95\%, e taxa de violação). Os valores padrão estão marcados com um asterisco; o passo de deriva é autoajustável, a menos que fixado. Cada linha agrupa dois cenários $\times$ \nmSensSeeds\ sementes.}
+\begin{ruledtabular}
+\begin{tabular}{llcr}
+Parâmetro & valor & vazão útil/oráculo & viol.\,\% \\
+\colrule
+\input{table_sens.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+A \Cref{tab:sens} varia um hiperparâmetro por vez nos cenários de deriva rápida e de saltos.
+O número de partículas e de amostras de planejamento importa pouco dentro dos intervalos testados: todos os intervalos de vazão útil se sobrepõem ao do valor padrão.
+O nível de risco se comporta como pretendido.
+Elevar $\delta$ de 0,02 para 0,2 eleva a vazão útil de \nmSensDeltaMinRatio\ para \nmSensDeltaMaxRatio, enquanto a taxa de violação realizada cresce de \nmSensDeltaMinViol\ para \nmSensDeltaMaxViol\ e permanece abaixo de $\delta$ em todos os casos.
+Sem rejuvenescimento, que ressemeia partículas capazes de capturar saltos súbitos, a taxa de violação sobe de \nmSensDefaultViol\ para \nmSensNoRejuvViol. Quase todo o aumento vem de uma única execução do cenário de saltos em que o filtro não recapturou um salto.
+Um passo de deriva fixo impõe uma escolha. Um passo pequeno (0,02) ganha vazão útil (\nmSensStepSmallRatio) com \nmSensStepSmallViol\ de violações, e um grande (0,15) é seguro (\nmSensStepLargeViol), mas abre mão de vazão útil (\nmSensStepLargeRatio).
+O passo autoajustável evita essa escolha sem ajuste.
+

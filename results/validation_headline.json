@@ -1,0 +1,117 @@
+{
+ "ol_noage_maxdF": 1.0422693403899785e-06,
+ "ol_age_maxdF_noage": 0.04904106299833533,
+ "ol_age_maxdF_storage": 0.0007483140875240712,
+ "herald_z_max": 1.3900029491744534,
+ "herald_z_rms": 0.7791617376575896,
+ "seeds": 3,
+ "epochs": 100,
+ "benign|Omniscient until-target (DEJMPS)": {
+  "goodput": 0.15049146273496478,
+  "violation": 0.0,
+  "good_rate": 1320.111111111111,
+  "n": 9
+ },
+ "benign|Oracle (raw state known)": {
+  "goodput": 0.19124938318020537,
+  "violation": 0.005012224938875306,
+  "good_rate": 1808.6666666666667,
+  "n": 9
+ },
+ "benign|ACED": {
+  "goodput": 0.12414557771739793,
+  "violation": 0.08520380678757407,
+  "good_rate": 1132.111111111111,
+  "n": 9
+ },
+ "benign|ACED self-calibrating": {
+  "goodput": 0.11746043457409525,
+  "violation": 0.0032348951267870186,
+  "good_rate": 1061.3333333333333,
+  "n": 9
+ },
+ "benign|ACED without storage model": {
+  "goodput": 0.1291154014492049,
+  "violation": 0.018302828618968387,
+  "good_rate": 1180.0,
+  "n": 9
+ },
+ "benign|ACED wrong gate-noise structure": {
+  "goodput": 0.13694309846901168,
+  "violation": 0.07364721268595717,
+  "good_rate": 1259.2222222222222,
+  "n": 9
+ },
+ "benign|Tomography 10%": {
+  "goodput": 0.08412898132385957,
+  "violation": 0.03111237391674954,
+  "good_rate": 757.7777777777778,
+  "n": 9
+ },
+ "benign|DEJMPS R=2": {
+  "goodput": 0.10964033892279433,
+  "violation": 0.34229046705054383,
+  "good_rate": 1028.0,
+  "n": 9
+ },
+ "benign|DEJMPS R=3": {
+  "goodput": 0.07333146739268721,
+  "violation": 0.016885553470919325,
+  "good_rate": 640.4444444444445,
+  "n": 9
+ },
+ "ageing|Omniscient until-target (DEJMPS)": {
+  "goodput": 0.1268379300213334,
+  "violation": 0.00010070493454179255,
+  "good_rate": 1103.2222222222222,
+  "n": 9
+ },
+ "ageing|Oracle (raw state known)": {
+  "goodput": 0.16168569707990413,
+  "violation": 0.10251032313036638,
+  "good_rate": 1521.4444444444443,
+  "n": 9
+ },
+ "ageing|ACED": {
+  "goodput": 0.10833139541999681,
+  "violation": 0.1495147496877102,
+  "good_rate": 983.4444444444445,
+  "n": 9
+ },
+ "ageing|ACED self-calibrating": {
+  "goodput": 0.10542739329098406,
+  "violation": 0.04326328800988875,
+  "good_rate": 946.0,
+  "n": 9
+ },
+ "ageing|ACED without storage model": {
+  "goodput": 0.11454549886648953,
+  "violation": 0.10144373267042739,
+  "good_rate": 1044.2222222222222,
+  "n": 9
+ },
+ "ageing|ACED wrong gate-noise structure": {
+  "goodput": 0.11600323149236193,
+  "violation": 0.06159025646103575,
+  "good_rate": 1053.0,
+  "n": 9
+ },
+ "ageing|Tomography 10%": {
+  "goodput": 0.07200427207133366,
+  "violation": 0.04638157894736842,
+  "good_rate": 644.2222222222222,
+  "n": 9
+ },
+ "ageing|DEJMPS R=2": {
+  "goodput": 0.07543169813108463,
+  "violation": 0.5448438504966769,
+  "good_rate": 707.6666666666666,
+  "n": 9
+ },
+ "ageing|DEJMPS R=3": {
+  "goodput": 0.0697618260847462,
+  "violation": 0.029011144525030955,
+  "good_rate": 609.8888888888889,
+  "n": 9
+ }
+}

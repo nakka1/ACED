@@ -1,0 +1,2 @@
+[damping] 50/96
+[damping] 96/96
