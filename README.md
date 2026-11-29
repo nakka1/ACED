@@ -1,4 +1,6 @@
 # ACED — Adaptive Closed-loop Entanglement Distillation
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24650259.svg)](https://doi.org/10.5281/zenodo.24650259)
+
 
 Destilação de emaranhamento por recorrência que **aprende o ruído do link com os próprios heralds**
 (bits de sucesso/falha que toda rodada já produz) e, a cada época, escolhe o **frame bilocal de Clifford**
